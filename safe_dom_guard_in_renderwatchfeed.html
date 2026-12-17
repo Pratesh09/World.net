@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>world.net — Play, Solve, Learn, Train & Watch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #302e2b;
+      --bg-panel: #262421;
+      --bg-sidebar: #211f1c;
+      --bg-hover: #2d2b28;
+      --bg-card: #272522;
+      --border-subtle: #383532;
+      --accent-green: #81b64c;
+      --accent-green-hover: #95bb4a;
+      --accent-green-shadow: #45753c;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2c1;
+      --text-muted: #8b8987;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #211f1c; }
+    ::-webkit-scrollbar-thumb { background: #474441; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5e5a56; }
+
+    /* Chess.com 3D Green Button */
+    .btn-green {
+      background-color: var(--accent-green);
+      color: #fff;
+      font-weight: 700;
+      border-bottom: 4px solid var(--accent-green-shadow);
+      transition: all 0.12s ease;
+    }
+    .btn-green:hover {
+      background-color: var(--accent-green-hover);
+      transform: translateY(-1px);
+    }
+    .btn-green:active {
+      border-bottom-width: 1px;
+      transform: translateY(2px);
+    }
+
+    /* Dark Secondary Button */
+    .btn-dark {
+      background-color: #363431;
+      color: #e4e3e1;
+      font-weight: 600;
+      border-bottom: 3px solid #211f1c;
+      transition: all 0.12s ease;
+    }
+    .btn-dark:hover {
+      background-color: #45423e;
+      color: #fff;
+    }
+    .btn-dark:active {
+      border-bottom-width: 1px;
+      transform: translateY(1px);
+    }
+
+    /* Sidebar Navigation Item */
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      color: #d4d3d1;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: background-color 0.12s ease, color 0.12s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .sidebar-item:hover {
+      background-color: #2f2d2a;
+      color: #ffffff;
+    }
+    .sidebar-item.active {
+      background-color: #33312d;
+      color: #ffffff;
+      box-shadow: inset 3px 0 0 var(--accent-green);
+    }
+
+    /* Year in world.net highlight badge (matches screenshot) */
+    .sidebar-year {
+      background: linear-gradient(90deg, rgba(24, 62, 52, 0.92) 0%, rgba(19, 44, 39, 0.85) 100%);
+      border: 1px solid rgba(129, 182, 76, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .sidebar-year:hover {
+      background: linear-gradient(90deg, rgba(31, 80, 66, 0.95) 0%, rgba(23, 56, 48, 0.95) 100%);
+    }
+
+    /* Subtle angled diagonal background motif on sidebar */
+    .sidebar-shell {
+      background-color: var(--bg-sidebar);
+      background-image:
+        linear-gradient(155deg, transparent 0%, transparent 28%, rgba(255,255,255,0.025) 28%, rgba(255,255,255,0.025) 56%, transparent 56%);
+    }
+
+    /* Mobile bottom nav */
+    @media (max-width: 767px) {
+      .sidebar-item {
+        flex-direction: column;
+        gap: 3px;
+        padding: 8px 6px;
+        font-size: 11px;
+        justify-content: center;
+        border-radius: 0;
+        text-align: center;
+      }
+      .sidebar-item.active {
+        box-shadow: inset 0 3px 0 var(--accent-green);
+        background-color: #2b2926;
+      }
+    }
+
+    /* Desktop Hover Flyout Panel */
+    #sidebar-flyout {
+      position: fixed;
+      top: 0;
+      left: 210px;
+      height: 100vh;
+      width: 248px;
+      background-color: #211f1c;
+      border-right: 1px solid #33302c;
+      box-shadow: 10px 0 28px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      padding: 16px 10px;
+      overflow-y: auto;
+      display: none;
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #sidebar-flyout { left: 198px; }
+    }
+    @media (max-width: 767px) {
+      #sidebar-flyout { display: none !important; }
+    }
+    .flyout-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e4e3e1;
+      text-align: left;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .flyout-item:hover {
+      background-color: #2f2d2a;
+      color: #ffffff;
+    }
+    .flyout-divider {
+      height: 1px;
+      background-color: #36332f;
+      margin: 10px 8px;
+    }
+    .flyout-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8b8987;
+      padding: 4px 12px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Light Theme Toggle Support */
+    body.light-theme {
+      background-color: #eceae6;
+      color: #1c1917;
+    }
+    body.light-theme .bg-\[\#262421\] {
+      background-color: #ffffff !important;
+      border-color: #d6d3ce !important;
+    }
+    body.light-theme .bg-\[\#211f1c\] {
+      background-color: #f4f2ee !important;
+      border-color: #d6d3ce !important;
+    }
+    body.light-theme .text-white {
+      color: #1c1917 !important;
+    }
+    body.light-theme .text-\[\#bababa\],
+    body.light-theme .text-\[\#d4d3d1\],
+    body.light-theme .text-\[\#c3c2c1\] {
+      color: #4b4743 !important;
+    }
+
+    /* Smooth fade-in for views */
+    .view-panel {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animated video preview backgrounds */
+    .vid-bg-space {
+      background: radial-gradient(circle at 25% 35%, #2b4c7e 0%, #0f172a 55%, #020617 100%);
+    }
+    .vid-bg-science {
+      background: linear-gradient(135deg, #134e4a 0%, #0f172a 60%, #1e293b 100%);
+    }
+    .vid-bg-history {
+      background: linear-gradient(135deg, #78350f 0%, #292524 65%, #1c1917 100%);
+    }
+    .vid-bg-tech {
+      background: linear-gradient(135deg, #312e81 0%, #111827 70%, #090d16 100%);
+    }
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(129, 182, 76, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(129, 182, 76, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(129, 182, 76, 0); }
+    }
+
+    /* Authentic Chess.com-style Sidebar Hover Flyout */
+    .sidebar-flyout {
+      position: fixed;
+      top: 0;
+      left: 198px;
+      width: 248px;
+      max-height: 100vh;
+      overflow-y: auto;
+      background-color: #262421;
+      border-right: 1px solid #3c3936;
+      border-top: 1px solid #383532;
+      border-bottom: 1px solid #383532;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      padding: 10px 8px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(-6px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+    @media (min-width: 1024px) {
+      .sidebar-flyout { left: 210px; }
+    }
+    .sidebar-flyout.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+    @media (max-width: 767px) {
+      .sidebar-flyout { display: none !important; }
+    }
+
+    .flyout-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      color: #e4e3e1;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .flyout-item:hover {
+      background-color: #34312d;
+      color: #ffffff;
+    }
+    .flyout-item .flyout-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .flyout-item .flyout-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: inherit;
+    }
+    .flyout-item .flyout-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #9b9895;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+    .flyout-divider {
+      height: 1px;
+      background-color: #363330;
+      margin: 6px 8px;
+    }
+
+    /* Optional Light Mode Theme Toggle */
+    body.theme-light {
+      --bg-main: #edeae4;
+      --bg-panel: #f7f5f0;
+      --bg-sidebar: #ffffff;
+      --bg-hover: #e6e2da;
+      --bg-card: #ffffff;
+      --border-subtle: #d4cfc6;
+      --text-primary: #1f1e1c;
+      --text-secondary: #4a4743;
+      --text-muted: #6e6a64;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+    }
+    body.theme-light .sidebar-shell {
+      border-color: #d4cfc6;
+    }
+    body.theme-light .sidebar-item {
+      color: #3a3734;
+    }
+    body.theme-light .sidebar-item:hover,
+    body.theme-light .sidebar-item.active {
+      background-color: #eae6de;
+      color: #111111;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- ==================== LEFT SIDEBAR NAVIGATION ==================== -->
+  <aside class="sidebar-shell md:w-[198px] lg:w-[210px] flex-shrink-0 border-t md:border-t-0 md:border-r border-[#181614] z-40 order-last md:order-first sticky bottom-0 md:top-0 md:h-screen flex flex-col justify-between">
+    <!-- Top Brand + Main Links -->
+    <div class="flex md:flex-col w-full md:px-2.5 md:pt-3 md:pb-2 justify-around md:justify-start md:gap-1 overflow-x-auto md:overflow-visible">
+
+      <!-- world.net Brand Logo -->
+      <button onclick="navigate('play')" class="hidden md:flex items-center gap-2 px-2.5 py-3 mb-1.5 rounded-lg hover:bg-[#2a2825] transition group w-full text-left">
+        <div class="relative w-8 h-8 flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105">
+          <svg viewBox="0 0 36 36" class="w-8 h-8">
+            <circle cx="18" cy="18" r="15" fill="#81b64c" stroke="#45753c" stroke-width="2"/>
+            <ellipse cx="18" cy="18" rx="6.5" ry="14" fill="none" stroke="#e9f5dc" stroke-width="1.6"/>
+            <line x1="3.5" y1="18" x2="32.5" y2="18" stroke="#e9f5dc" stroke-width="1.6"/>
+            <path d="M5.5 11.5 Q18 14.5 30.5 11.5" fill="none" stroke="#e9f5dc" stroke-width="1.4"/>
+            <path d="M5.5 24.5 Q18 21.5 30.5 24.5" fill="none" stroke="#e9f5dc" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <span class="font-black text-[21px] tracking-tight text-white leading-none">world<span class="text-[#81b64c] font-bold">.net</span></span>
+      </button>
+
+      <!-- Play -->
+      <button id="nav-play" onclick="navigate('play')" class="sidebar-item active">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <path d="M12 2a3 3 0 0 1 3 3c0 .9-.4 1.7-1 2.2l1.8 4.3H8.2L10 7.2c-.6-.5-1-1.3-1-2.2a3 3 0 0 1 3-3z" fill="#f0f0f0"/>
+          <path d="M6 19.5c0-2 1.2-4.5 3-6h6c1.8 1.5 3 4 3 6v1.5H6v-1.5z" fill="#e0e0e0"/>
+          <path d="M14.5 7.5c2 .2 3.8 1.4 4.2 3.1.2.8-.4 1.6-1.3 1.6h-2.8" fill="#d9a57e"/>
+          <circle cx="15.5" cy="8.5" r="1.4" fill="#c78e67"/>
+        </svg>
+        <span>Play</span>
+      </button>
+
+      <!-- Puzzles (Riddles & Brain Teasers) -->
+      <button id="nav-puzzles" onclick="navigate('puzzles')" class="sidebar-item">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <path d="M10.5 3.5a2 2 0 0 1 4 0v1h2.5a1.5 1.5 0 0 1 1.5 1.5v2.5h1a2 2 0 0 1 0 4h-1V15a1.5 1.5 0 0 1-1.5 1.5h-2.5v1a2 2 0 0 1-4 0v-1H8A1.5 1.5 0 0 1 6.5 15v-2.5h-1a2 2 0 0 1 0-4h1V6A1.5 1.5 0 0 1 8 4.5h2.5v-1z" fill="#f58220" stroke="#c95e0b" stroke-width="1"/>
+        </svg>
+        <span>Puzzles</span>
+      </button>
+
+      <!-- Learn (Wikipedia) -->
+      <button id="nav-learn" onclick="navigate('learn')" class="sidebar-item">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <path d="M12 4L2 9l10 5 10-5-10-5z" fill="#38bdf8"/>
+          <path d="M6 11.5v4.8c0 1.4 2.7 3.2 6 3.2s6-1.8 6-3.2v-4.8L12 14.5l-6-3z" fill="#0284c7"/>
+          <path d="M20 10.5v6" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="17" r="1.4" fill="#facc15"/>
+        </svg>
+        <span>Learn</span>
+      </button>
+
+      <!-- Train (Personalized from Learn) -->
+      <button id="nav-train" onclick="navigate('train')" class="sidebar-item">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <rect x="3" y="8" width="3.2" height="8" rx="1" fill="#8b8d91"/>
+          <rect x="6.5" y="6" width="2.5" height="12" rx="1" fill="#b4b7bc"/>
+          <rect x="9" y="10.8" width="6" height="2.4" fill="#d1d5db"/>
+          <rect x="15" y="6" width="2.5" height="12" rx="1" fill="#b4b7bc"/>
+          <rect x="17.8" y="8" width="3.2" height="8" rx="1" fill="#8b8d91"/>
+        </svg>
+        <span>Train</span>
+      </button>
+
+      <!-- Watch (Social Video Feed) -->
+      <button id="nav-watch" onclick="navigate('watch')" class="sidebar-item">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <rect x="3" y="8" width="7" height="11" rx="2.5" fill="#9ca3af"/>
+          <rect x="14" y="8" width="7" height="11" rx="2.5" fill="#9ca3af"/>
+          <rect x="9.5" y="10" width="5" height="4" rx="1" fill="#6b7280"/>
+          <circle cx="6.5" cy="15.5" r="2.6" fill="#38bdf8" stroke="#1f2937" stroke-width="1"/>
+          <circle cx="17.5" cy="15.5" r="2.6" fill="#38bdf8" stroke="#1f2937" stroke-width="1"/>
+          <path d="M5.5 8V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2M14.5 8V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2" fill="#4b5563"/>
+        </svg>
+        <span>Watch</span>
+      </button>
+
+      <!-- Community -->
+      <button id="nav-community" onclick="navigate('community')" class="sidebar-item hidden sm:flex">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <circle cx="15.5" cy="8.5" r="3" fill="#eab308"/>
+          <path d="M11.5 18c0-2.4 1.8-4.5 4-4.5s4 2.1 4 4.5v1.5h-8V18z" fill="#60a5fa"/>
+          <circle cx="9" cy="8.5" r="3.2" fill="#b45309"/>
+          <path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5v1H4v-1z" fill="#0284c7"/>
+        </svg>
+        <span>Community</span>
+      </button>
+
+      <!-- Other -->
+      <button id="nav-other" onclick="navigate('other')" class="sidebar-item hidden md:flex">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <circle cx="6" cy="12" r="2" fill="#9b9895"/>
+          <circle cx="12" cy="12" r="2" fill="#9b9895"/>
+          <circle cx="18" cy="12" r="2" fill="#9b9895"/>
+        </svg>
+        <span>Other</span>
+      </button>
+    </div>
+
+    <!-- Bottom Highlighted Items (Desktop) -->
+    <div class="hidden md:flex flex-col gap-1.5 px-2.5 pb-4">
+      <button id="nav-year" onclick="navigate('year')" class="sidebar-item sidebar-year">
+        <div class="w-7 h-7 rounded bg-[#f4f4f5] overflow-hidden flex flex-col flex-shrink-0 border border-[#45753c]">
+          <div class="bg-[#81b64c] h-2 w-full"></div>
+          <div class="flex-1 flex flex-col items-center justify-center leading-none text-[#1c1917] font-black text-[7.5px]">
+            <span>20</span>
+            <span>26</span>
+          </div>
+      <!-- Upgrade -->
+      <button onclick="openUpgradeModal()" class="sidebar-item text-[#38bdf8] hover:text-[#7dd3fc]">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+          <path d="M6 4h12l4 5-10 11L2 9l4-5z" fill="#38bdf8"/>
+          <path d="M12 4l6 5-6 11-6-11 6-5z" fill="#7dd3fc" opacity="0.65"/>
+        </svg>
+        <span>Upgrade</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== DESKTOP HOVER FLYOUT SUB-MENU ==================== -->
+  <div id="sidebar-flyout" onmouseenter="keepFlyoutOpen()" onmouseleave="scheduleHideFlyout()"></div>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 min-h-screen overflow-y-auto px-4 py-5 sm:px-6 lg:px-10 pb-24 md:pb-10">
+    <div class="max-w-[1140px] mx-auto w-full">
+
+      <!-- Mobile Top Bar -->
+      <div class="flex md:hidden items-center justify-between mb-4 pb-3 border-b border-[#3c3936]">
+        <button onclick="navigate('play')" class="flex items-center gap-2">
+          <svg viewBox="0 0 36 36" class="w-7 h-7">
+            <circle cx="18" cy="18" r="15" fill="#81b64c" stroke="#45753c" stroke-width="2"/>
+            <ellipse cx="18" cy="18" rx="6.5" ry="14" fill="none" stroke="#e9f5dc" stroke-width="1.6"/>
+            <line x1="3.5" y1="18" x2="32.5" y2="18" stroke="#e9f5dc" stroke-width="1.6"/>
+          </svg>
+          <span class="font-black text-xl tracking-tight text-white">world<span class="text-[#81b64c]">.net</span></span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="navigate('year')" class="text-xs font-bold bg-[#183e34] text-[#b4e08a] px-2.5 py-1.5 rounded border border-[#45753c]">2026 Stats</button>
+          <button onclick="openUpgradeModal()" class="text-xs font-bold bg-[#0c4a6e] text-[#7dd3fc] px-2.5 py-1.5 rounded">Upgrade</button>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW: PLAY (HOME HUB) ==================== -->
+      <section id="view-play" class="view-panel">
+        <div class="flex flex-col lg:flex-row gap-6">
+          <!-- Left Hero Column -->
+          <div class="flex-1 flex flex-col gap-5">
+            <div class="bg-[#262421] rounded-xl p-6 sm:p-8 border border-[#383532] shadow-xl relative overflow-hidden">
+              <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#81b64c]/10 blur-2xl pointer-events-none"></div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#81b64c]/15 text-[#9dd467] text-xs font-bold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#81b64c] animate-pulse"></span> Welcome to world.net
+              </div>
+              <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+                Play, Solve, Learn &amp; Watch — <span class="text-[#81b64c]">All in One Hub.</span>
+              </h1>
+              <p class="text-[#bababa] mt-2.5 text-sm sm:text-base max-w-xl">
+                Inspired by the clean Chess.com layout, reimagined for your mind. Crack riddles, explore live Wikipedia articles, train with personalized quizzes generated from what you read, and watch videos.
+              </p>
+
+              <div class="flex flex-wrap gap-3 mt-6">
+                <button onclick="navigate('puzzles')" class="btn-green px-6 py-3 rounded-lg text-base">
+                  Solve a Riddle
+                </button>
+                <button onclick="navigate('learn')" class="btn-dark px-5 py-3 rounded-lg text-base">
+                  Explore Wikipedia
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick-Launch Modules Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button onclick="navigate('puzzles')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#f58220]/60 rounded-xl p-5 text-left transition group shadow-md">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-11 h-11 rounded-lg bg-[#f58220]/15 flex items-center justify-center text-2xl">🧩</div>
+                  <span id="home-riddle-badge" class="text-xs font-bold text-[#f58220] bg-[#f58220]/10 px-2.5 py-1 rounded-full">0 Solved</span>
+                </div>
+                <h3 class="font-extrabold text-lg text-white group-hover:text-[#f58220] transition">Puzzles &amp; Riddles</h3>
+                <p class="text-xs text-[#9b9895] mt-1">18 logic puzzles, wordplay, math &amp; lateral-thinking brain teasers with hints and streaks.</p>
+              </button>
+
+              <button onclick="navigate('learn')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#38bdf8]/60 rounded-xl p-5 text-left transition group shadow-md">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-11 h-11 rounded-lg bg-[#38bdf8]/15 flex items-center justify-center text-2xl">🎓</div>
+                  <span id="home-learn-badge" class="text-xs font-bold text-[#38bdf8] bg-[#38bdf8]/10 px-2.5 py-1 rounded-full">0 Topics</span>
+                </div>
+                <h3 class="font-extrabold text-lg text-white group-hover:text-[#38bdf8] transition">Learn (Wikipedia)</h3>
+                <p class="text-xs text-[#9b9895] mt-1">Search any topic live via Wikipedia API. Every article you read automatically feeds your trainer.</p>
+              </button>
+
+              <button onclick="navigate('train')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#a3e635]/60 rounded-xl p-5 text-left transition group shadow-md">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-11 h-11 rounded-lg bg-[#81b64c]/15 flex items-center justify-center text-2xl">🏋️</div>
+                  <span id="home-train-badge" class="text-xs font-bold text-[#81b64c] bg-[#81b64c]/10 px-2.5 py-1 rounded-full">Personalized</span>
+                </div>
+                <h3 class="font-extrabold text-lg text-white group-hover:text-[#81b64c] transition">Train Your Mind</h3>
+                <p class="text-xs text-[#9b9895] mt-1">Dynamic fill-in-the-blank &amp; recall quizzes built directly from your Learn history.</p>
+              </button>
+
+              <button onclick="navigate('watch')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#c084fc]/60 rounded-xl p-5 text-left transition group shadow-md">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-11 h-11 rounded-lg bg-[#a855f7]/15 flex items-center justify-center text-2xl">🔭</div>
+                  <span id="home-watch-badge" class="text-xs font-bold text-[#c084fc] bg-[#a855f7]/10 px-2.5 py-1 rounded-full">Video Feed</span>
+                </div>
+      <!-- ==================== VIEW: COMMUNITY ==================== -->
+      <section id="view-community" class="view-panel hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+              <span>👥</span> Community
+            </h1>
+            <p class="text-sm text-[#a6a4a1]">Connect with friends, clubs, coaches, articles, blogs, and forums.</p>
+          </div>
+          <span id="community-active-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-[#81b64c]/15 text-[#9dd467] w-fit">Friends</span>
+        </div>
+
+        <!-- Community Tabs -->
+        <div id="community-tabs" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Community Content Area -->
+        <div id="community-content"></div>
+      </section>
+
+      <!-- ==================== VIEW: OTHER ==================== -->
+      <section id="view-other" class="view-panel hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+              <span>⋯</span> Other Hub
+            </h1>
+            <p class="text-sm text-[#a6a4a1]">Collections, world.net etiquette rules, Explorer, and Vote Opinions.</p>
+          </div>
+          <span id="other-active-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-[#81b64c]/15 text-[#9dd467] w-fit">
+            🗂️ Collections
+          </span>
+        </div>
+
+        <!-- Other Sub-Section Tabs -->
+        <div id="other-tabs" class="flex flex-wrap gap-2 mb-5">
+          <button onclick="openOtherSection('collections')" data-other-tab="collections" class="other-tab-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#81b64c] text-white">
+            🗂️ Collections
+          </button>
+          <button onclick="openOtherSection('rules')" data-other-tab="rules" class="other-tab-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">
+            ✅ Rules
+          </button>
+          <button onclick="openOtherSection('explorer')" data-other-tab="explorer" class="other-tab-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">
+            🧭 Explorer
+          </button>
+          <button onclick="openOtherSection('vote-chess')" data-other-tab="vote-chess" class="other-tab-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">
+            🗳️ Vote Opinions
+          </button>
+          <button onclick="toggleTheme()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">
+            🌗 Toggle Theme
+          </button>
+        </div>
+
+        <!-- Dynamic Other Content -->
+        <div id="other-content"></div>
+      </section>
+
+      <!-- ==================== VIEW: YEAR IN WORLD.NET 2026 ==================== -->
+      <section id="view-year" class="view-panel hidden">
+        <div class="rounded-2xl overflow-hidden border border-[#45753c]/60 shadow-2xl max-w-3xl mx-auto"
+          style="background: linear-gradient(135deg, #173a30 0%, #262421 55%, #1d2619 100%);">
+          <div class="p-8 sm:p-10 text-center border-b border-white/10">
+            <div class="inline-block bg-[#81b64c] text-white font-black text-xs px-3 py-1 rounded-full uppercase tracking-widest mb-3">
+              Annual Recap
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black text-white">Your Year in <span class="text-[#81b64c]">world.net</span> 2026</h1>
+            <p class="text-[#c3c2c1] text-sm mt-2">Your live stats across Puzzles, Learn, Train, and Watch.</p>
+          </div>
+          <div class="p-6 sm:p-8 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div class="bg-black/25 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl mb-1">🧩</div>
+              <div id="year-riddles" class="text-3xl font-black text-[#f58220]">0</div>
+              <div class="text-xs font-semibold text-[#c3c2c1] mt-1">Riddles Solved</div>
+            </div>
+            <div class="bg-black/25 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl mb-1">🎓</div>
+              <div id="year-topics" class="text-3xl font-black text-[#38bdf8]">0</div>
+              <div class="text-xs font-semibold text-[#c3c2c1] mt-1">Topics Learned</div>
+            </div>
+            <div class="bg-black/25 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl mb-1">🏋️</div>
+              <div id="year-trained" class="text-3xl font-black text-[#81b64c]">0</div>
+              <div class="text-xs font-semibold text-[#c3c2c1] mt-1">Training Drills</div>
+            </div>
+            <div class="bg-black/25 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl mb-1">❤️</div>
+              <div id="year-likes" class="text-3xl font-black text-[#f43f5e]">0</div>
+              <div class="text-xs font-semibold text-[#c3c2c1] mt-1">Videos Liked</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== MODAL: POST A VIDEO ==================== -->
+  <div id="post-video-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4 backdrop-blur-[2px]">
+    <div class="bg-[#262421] rounded-xl border border-[#3d3b38] shadow-2xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white">Post a Video</h3>
+        <button onclick="closePostVideoModal()" class="text-[#9b9895] hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="submitNewVideo(event)" class="flex flex-col gap-3">
+        <div>
+          <label class="text-xs font-bold text-[#bababa] uppercase block mb-1">Title</label>
+          <input id="vid-title-input" type="text" required placeholder="e.g., How Black Holes Actually Work"
+            class="w-full bg-[#1e1c19] border border-[#45423e] focus:border-[#81b64c] focus:outline-none rounded-lg px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs font-bold text-[#bababa] uppercase block mb-1">YouTube URL (optional)</label>
+          <input id="vid-url-input" type="url" placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full bg-[#1e1c19] border border-[#45423e] focus:border-[#81b64c] focus:outline-none rounded-lg px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs font-bold text-[#bababa] uppercase block mb-1">Caption</label>
+          <textarea id="vid-caption-input" rows="2" placeholder="Write a quick caption..."
+            class="w-full bg-[#1e1c19] border border-[#45423e] focus:border-[#81b64c] focus:outline-none rounded-lg px-3 py-2 text-sm text-white"></textarea>
+        </div>
+        <div class="flex gap-2 justify-end mt-2">
+          <button type="button" onclick="closePostVideoModal()" class="btn-dark px-4 py-2 rounded-lg text-sm">Cancel</button>
+          <button type="submit" class="btn-green px-5 py-2 rounded-lg text-sm">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UPGRADE ==================== -->
+  <div id="upgrade-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4 backdrop-blur-[2px]">
+    <div class="bg-[#262421] rounded-xl border border-[#38bdf8]/40 shadow-2xl max-w-sm w-full overflow-hidden text-center">
+      <div class="bg-[#1b2b36] p-6 border-b border-[#2e4859]">
+        <div class="text-4xl mb-2">💎</div>
+        <h3 class="text-2xl font-black text-white">world.net <span class="text-[#38bdf8]">Pro</span></h3>
+        <p class="text-xs text-[#9ed9f7] mt-1">Coming soon! Currently all features are 100% free.</p>
+      </div>
+      <div class="p-6">
+        <button onclick="closeUpgradeModal()" class="btn-green w-full py-2.5 rounded-lg text-sm">Awesome, Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 bg-[#211f1c] text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-2xl border border-[#454341] z-50"></div>
+
+  <!-- ==================== CHESS.COM-STYLE SIDEBAR HOVER FLYOUT ==================== -->
+  <div id="sidebar-flyout" class="sidebar-flyout" role="menu" aria-label="Navigation submenu"></div>
+
+  <script>
+    /***********************************************************************
+     * 1. PERSISTENT STATE (localStorage)
+     ***********************************************************************/
+    const STORAGE_KEY = 'worldnet_state_v1';
+
+    const DEFAULT_VIDEOS = [
+      {
+        id: 'v1',
+        title: 'Why Time Slows Down Near Black Holes',
+        creator: '@cosmos_daily',
+        caption: 'Einstein’s general relativity explained in 60 seconds using a simple trampoline analogy. 🚀',
+        duration: '0:58',
+        theme: 'vid-bg-space',
+        views: '142K',
+        likes: 4820,
+        comments: [
+          { user: '@astro_maya', text: 'This finally clicked for me!' },
+          { user: '@leo_dev', text: 'The Interstellar soundtrack played in my head 😂' }
+        ],
+        youtubeId: ''
+      },
+      {
+        id: 'v2',
+        title: 'Quantum Computers vs Regular Computers',
+        creator: '@bit_by_bit',
+        caption: 'Bits vs Qubits — why superposition changes everything for cryptography and medicine.',
+        duration: '1:24',
+        theme: 'vid-bg-tech',
+        views: '98K',
+        likes: 3190,
+        comments: [
+          { user: '@sara_ai', text: 'Great explanation of entanglement.' }
+        ],
+        youtubeId: ''
+      },
+      {
+        id: 'v3',
+        title: 'How Ancient Rome Built Concrete That Still Stands',
+        creator: '@history_shorts',
+        caption: 'Self-healing volcanic ash concrete that actually gets stronger in seawater. 🏛️',
+        duration: '1:05',
+        theme: 'vid-bg-history',
+        views: '215K',
+        likes: 8940,
+        comments: [
+          { user: '@arch_sam', text: 'Modern engineers are literally copying this recipe now!' }
+        ],
+        youtubeId: ''
+      },
+      {
+        id: 'v4',
+        title: '3 Brain Teasers Only 5% Solve Fast',
+        creator: '@mind_gym',
+        caption: 'Pause before the timer ends and drop your score in the comments. 🧠',
+        duration: '0:49',
+        theme: 'vid-bg-science',
+        views: '64K',
+        likes: 2110,
+        comments: [],
+        youtubeId: ''
+      }
+    ];
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            solvedRiddles: parsed.solvedRiddles || [],
+            riddleStreak: parsed.riddleStreak || 0,
+            xp: parsed.xp || 0,
+            learnHistory: parsed.learnHistory || [],
+            gamesPlayed: parsed.gamesPlayed || [],
+            opinionPolls: parsed.opinionPolls || DEFAULT_OPINION_POLLS,
+            userVotes: parsed.userVotes || {},
+            trainStats: parsed.trainStats || { correct: 0, total: 0 },
+            watchPosts: parsed.watchPosts || DEFAULT_VIDEOS,
+            watchLikes: parsed.watchLikes || [],
+            watchBookmarks: parsed.watchBookmarks || []
+          };
+        }
+      } catch (e) {}
+      return {
+        solvedRiddles: [],
+        riddleStreak: 0,
+        xp: 0,
+        learnHistory: [],
+        gamesPlayed: [],
+        opinionPolls: DEFAULT_OPINION_POLLS,
+        userVotes: {},
+        trainStats: { correct: 0, total: 0 },
+        watchPosts: DEFAULT_VIDEOS,
+        watchLikes: [],
+        watchBookmarks: []
+      };
+    }
+
+    const DEFAULT_OPINION_POLLS = [
+      {
+        id: 'poll_1',
+        question: 'Which feature on world.net do you enjoy most?',
+        author: '@worldnet_team',
+        options: [
+          { id: 'a', label: 'Riddles & Brain Teasers', votes: 24 },
+          { id: 'b', label: 'Wikipedia Learn + Train', votes: 31 },
+          { id: 'c', label: 'Watch Video Feed', votes: 19 }
+        ]
+      },
+      {
+        id: 'poll_2',
+        question: 'Should daily opinion polls stay open for 24 hours or 7 days?',
+        author: '@maya_logic',
+        options: [
+          { id: 'a', label: '24 Hours — Fast debates', votes: 16 },
+          { id: 'b', label: '7 Days — More voices', votes: 22 }
+        ]
+      }
+    ];
+
+    let store = loadStore();
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+      updateAllStatsUI();
+    }
+
+    /***********************************************************************
+     * 2. NAVIGATION & UI HELPERS
+     ***********************************************************************/
+    function navigate(view) {
+      document.querySelectorAll('.view-panel').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.sidebar-item').forEach(btn => btn.classList.remove('active'));
+      const navBtn = document.getElementById(`nav-${view}`);
+      if (navBtn) navBtn.classList.add('active');
+
+      hideFlyoutNow();
+      if (view === 'puzzles') renderActiveRiddle();
+      if (view === 'learn') renderLearnHistory();
+      if (view === 'train') renderTrainHub();
+      if (view === 'watch') renderWatchFeed();
+      if (view === 'community') renderCommunitySection(activeCommunityTab);
+      if (view === 'other') renderOtherSection(activeOtherTab);
+      if (view === 'year' || view === 'play') updateAllStatsUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateAllStatsUI() {
+      // Home badges & cards
+      const solvedCount = store.solvedRiddles.length;
+      const topicsCount = store.learnHistory.length;
+      const likesCount = store.watchLikes.length;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('home-riddle-badge', `${solvedCount} Solved`);
+      setText('home-learn-badge', `${topicsCount} Topics`);
+      setText('stat-xp-home', store.xp);
+      setText('stat-streak-home', `${store.riddleStreak} 🔥`);
+      setText('stat-topics-home', topicsCount);
+      setText('stat-quizzes-home', store.trainStats.total);
+
+      // Puzzles header
+      setText('riddle-streak', `${store.riddleStreak} 🔥`);
+      setText('riddle-xp', `${store.xp} XP`);
+      setText('riddle-solved-count', `${solvedCount}/${RIDDLES.length}`);
+
+      // Year in world.net 2026
+      setText('year-riddles', solvedCount);
+      setText('year-topics', topicsCount);
+      setText('year-trained', store.trainStats.total);
+      setText('year-likes', likesCount);
+    }
+
+    /***********************************************************************
+     * 2B. AUTHENTIC CHESS.COM-STYLE SIDEBAR HOVER FLYOUT MENUS
+     ***********************************************************************/
+    const SIDEBAR_MENUS = {
+      play: {
+        header: 'Play',
+        items: [
+          { icon: '⚡', title: 'Play Online', sub: 'Jump into world.net Arena', action: () => navigate('play') },
+          { icon: '🤖', title: 'Play Bots', sub: 'Challenge Tic-Tac-Toe Bot', action: () => { navigate('play'); resetTTT(); showToast('Play Bots: Tic-Tac-Toe Bot ready!'); } },
+          { icon: '🤝', title: 'Play a Friend', sub: 'Invite someone to solve & play', action: () => { navigate('play'); showToast('Play a Friend: Share link copied!'); } },
+          { icon: '🏆', title: 'Tournaments', sub: 'Daily riddle & quiz ladders', action: () => { navigate('play'); showToast('Tournaments: Weekly world.net Cup coming soon!'); } },
+          { divider: true },
+          { icon: '🎲', title: 'Variants', sub: '4-Player, Brain Modes & more', action: () => { navigate('play'); showToast('Variants: Mini-games hub active'); } },
+          { icon: '📜', title: 'Game History', sub: 'View your 2026 activity log', action: () => navigate('year') },
+          { icon: '📈', title: 'Leaderboards', sub: 'Top XP & streak rankings', action: () => { navigate('year'); showToast('Leaderboards: Viewing your stats recap'); } }
+        ]
+      },
+      puzzles: {
+        header: 'Puzzles',
+        items: [
+          { icon: '🧩', title: 'Puzzles', sub: 'Riddles & Brain Teasers', action: () => { navigate('puzzles'); filterRiddles('All'); } },
+          { icon: '🔥', title: 'Puzzle Rush', sub: 'Solve fast to build your streak', action: () => { navigate('puzzles'); filterRiddles('Logic'); showToast('Puzzle Rush: Logic Sprint started!'); } },
+          { icon: '⚔️', title: 'Puzzle Battle', sub: 'Race on lateral thinking teasers', action: () => { navigate('puzzles'); filterRiddles('Lateral Thinking'); showToast('Puzzle Battle: Lateral Thinking mode!'); } },
+          { icon: '📅', title: 'Daily Puzzle', sub: 'Today’s featured brain teaser', action: () => { navigate('puzzles'); currentRiddleIdx = new Date().getDate() % RIDDLES.length; filterRiddles('All'); showToast('Daily Puzzle loaded!'); } },
+          { divider: true },
+          { icon: '🧮', title: 'Custom Puzzles', sub: 'Filter Math & Wordplay riddles', action: () => { navigate('puzzles'); filterRiddles('Math'); showToast('Custom Puzzles: Showing Math teasers'); } }
+        ]
+      },
+      learn: {
+        header: 'Learn',
+        items: [
+          { icon: '🎓', title: 'Lessons', sub: 'Wikipedia Live Explorer', action: () => navigate('learn') },
+          { icon: '📚', title: 'Courses', sub: 'Guided deep-dive topics', action: () => { navigate('learn'); fetchWikiTopic('Quantum computing'); } },
+          { icon: '🚀', title: 'Openings', sub: 'Start with Space Exploration', action: () => { navigate('learn'); fetchWikiTopic('Space exploration'); } },
+          { icon: '🔬', title: 'Analysis', sub: 'Explore Science & Physics', action: () => { navigate('learn'); fetchWikiTopic('Black hole'); } },
+          { icon: '🏫', title: 'Classroom', sub: 'Study Ancient History', action: () => { navigate('learn'); fetchWikiTopic('Ancient Rome'); } },
+          { divider: true },
+          { icon: '💡', title: 'Insights', sub: 'Review your learned topics', action: () => { navigate('learn'); renderLearnHistory(); showToast(`Insights: ${store.learnHistory.length} topics logged`); } },
+          { icon: '📖', title: 'Library', sub: 'Artificial Intelligence & Tech', action: () => { navigate('learn'); fetchWikiTopic('Artificial intelligence'); } }
+        ]
+      },
+      train: {
+        header: 'Train',
+        items: [
+          { icon: '🏋️', title: 'Practice', sub: 'Personalized Recall Drills', action: () => navigate('train') },
+          { icon: '🎯', title: 'Drills', sub: 'Generate a fresh quiz prompt', action: () => { navigate('train'); if (store.learnHistory.length) nextTrainQuiz(); else loadStarterPack(); } },
+          { icon: '👁️', title: 'Vision', sub: 'Spot key concepts quickly', action: () => { navigate('train'); showToast('Vision Drill: Fill in the key term!'); } },
+          { icon: '🏁', title: 'Endgame', sub: 'Check your mastery progress', action: () => { navigate('train'); showToast(`Mastery: ${store.trainStats.correct}/${store.trainStats.total} drills correct`); } },
+          { divider: true },
+          { icon: '🧠', title: 'Solo Chess', sub: 'Load starter knowledge pack', action: () => { navigate('train'); loadStarterPack(); } }
+        ]
+      },
+      watch: {
+        header: 'Watch',
+        items: [
+          { icon: '📺', title: 'Events', sub: 'Live streams & featured clips', action: () => { navigate('watch'); setWatchLayout('grid'); } },
+          { icon: '🎥', title: 'Streamers', sub: 'Scroll the creator video feed', action: () => { navigate('watch'); setWatchLayout('feed'); } },
+          { icon: '🌐', title: 'world.net TV', sub: '24/7 curated learning videos', action: () => { navigate('watch'); setWatchLayout('grid'); showToast('world.net TV: Now browsing Grid view'); } },
+          { icon: '▶️', title: 'Watch Now', sub: 'Jump straight into videos', action: () => { navigate('watch'); setWatchLayout('feed'); showToast('Watch Now: Feed view active'); } },
+          { divider: true },
+          { icon: '➕', title: 'Community Videos', sub: 'Share a YouTube video', action: () => { navigate('watch'); openPostVideoModal(); } }
+        ]
+      },
+      community: {
+        header: 'Community',
+        items: [
+          { icon: '🛡️', title: 'Clubs', sub: 'Join study & riddle clubs', action: () => { navigate('community'); showToast('Community: Clubs opening soon!'); } },
+          { icon: '💬', title: 'Forums', sub: 'Discuss riddles & topics', action: () => { navigate('community'); showToast('Community: Forums opening soon!'); } },
+          { icon: '👥', title: 'Members', sub: 'Connect with learners', action: () => { navigate('community'); showToast('Community: Members directory'); } },
+          { icon: '✍️', title: 'Blogs', sub: 'Read member articles', action: () => { navigate('community'); showToast('Community: Blogs'); } },
+          { icon: '🧑‍🏫', title: 'Coaches', sub: 'Find mentors & guides', action: () => { navigate('community'); showToast('Community: Coaches'); } },
+          { icon: '📅', title: 'Events', sub: 'Upcoming community meetups', action: () => { navigate('community'); showToast('Community: Events'); } }
+        ]
+      },
+      other: {
+        header: 'Other',
+        items: [
+          { icon: '🗂️', title: 'Game Archive', sub: 'View Year in world.net 2026', action: () => navigate('year') },
+          { icon: '⚙️', title: 'Settings', sub: 'Preferences & local data', action: () => { navigate('other'); showToast('Settings panel'); } },
+          { icon: '❓', title: 'Help', sub: 'How world.net works', action: () => { navigate('other'); showToast('Tip: Learn topics feed your Train quizzes!'); } },
+          { divider: true },
+          { icon: '🌓', title: 'Dark / Light Theme', sub: 'Toggle interface theme', action: () => toggleTheme() },
+          { icon: '📱', title: 'Mobile Apps', sub: 'Installable web experience', action: () => showToast('world.net is fully mobile-responsive!') },
+          { icon: '📄', title: 'Terms & Privacy', sub: 'Data stored locally in browser', action: () => showToast('All progress stays in your localStorage.') }
+        ]
+      }
+    };
+
+    let flyoutCloseTimer = null;
+    let activeFlyoutKey = null;
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-light');
+      const isLight = document.body.classList.contains('theme-light');
+      showToast(isLight ? 'Switched to Light Theme' : 'Switched to Dark Theme');
+    }
+
+    function openFlyout(key, anchorEl) {
+      if (window.innerWidth < 768) return;
+      const menu = SIDEBAR_MENUS[key];
+      if (!menu) return;
+
+      clearTimeout(flyoutCloseTimer);
+      activeFlyoutKey = key;
+
+      const flyout = document.getElementById('sidebar-flyout');
+      const rect = anchorEl.getBoundingClientRect();
+
+      flyout.innerHTML = `
+        <div class="px-3 py-1.5 mb-1 text-[11px] font-black uppercase tracking-widest text-[#8b8987]">
+          ${menu.header}
+        </div>
+        ${menu.items.map((item, idx) => {
+          if (item.divider) return `<div class="flyout-divider"></div>`;
+          return `
+            <button type="button" class="flyout-item" data-flyout-idx="${idx}">
+              <span class="flyout-icon">${item.icon}</span>
+              <span class="flex flex-col">
+                <span class="flyout-title">${item.title}</span>
+                ${item.sub ? `<span class="flyout-sub">${item.sub}</span>` : ''}
+              </span>
+            </button>`;
+        }).join('')}
+      `;
+
+      // Attach click handlers safely
+      flyout.querySelectorAll('.flyout-item').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-flyout-idx'));
+        btn.addEventListener('click', () => {
+          closeFlyoutImmediate();
+          if (menu.items[idx] && typeof menu.items[idx].action === 'function') {
+            menu.items[idx].action();
+          }
+        });
+      });
+
+      // Position vertically aligned to hovered button, clamped inside viewport
+      flyout.classList.add('open');
+      const flyoutHeight = flyout.offsetHeight || 280;
+      const clampedTop = Math.max(8, Math.min(rect.top, window.innerHeight - flyoutHeight - 8));
+      flyout.style.top = `${clampedTop}px`;
+    }
+
+    function scheduleCloseFlyout() {
+      clearTimeout(flyoutCloseTimer);
+      flyoutCloseTimer = setTimeout(() => {
+        closeFlyoutImmediate();
+      }, 180);
+    }
+
+    function closeFlyoutImmediate() {
+      clearTimeout(flyoutCloseTimer);
+      activeFlyoutKey = null;
+      const flyout = document.getElementById('sidebar-flyout');
+      if (flyout) flyout.classList.remove('open');
+    }
+
+    function initSidebarFlyouts() {
+      const flyout = document.getElementById('sidebar-flyout');
+      if (!flyout) return;
+
+      Object.keys(SIDEBAR_MENUS).forEach(key => {
+        const btn = document.getElementById(`nav-${key}`);
+        if (!btn) return;
+        btn.addEventListener('mouseenter', () => openFlyout(key, btn));
+        btn.addEventListener('mouseleave', scheduleCloseFlyout);
+      });
+
+      flyout.addEventListener('mouseenter', () => clearTimeout(flyoutCloseTimer));
+      flyout.addEventListener('mouseleave', scheduleCloseFlyout);
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 768) closeFlyoutImmediate();
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openUpgradeModal() {
+      document.getElementById('upgrade-modal').classList.remove('hidden');
+    }
+    function closeUpgradeModal() {
+      document.getElementById('upgrade-modal').classList.add('hidden');
+    }
+
+    /***********************************************************************
+     * 3. HOME: QUICK TIC-TAC-TOE WARMUP
+     ***********************************************************************/
+    let tttCells = Array(9).fill('');
+    let tttOver = false;
+
+    function renderTTT() {
+      const board = document.getElementById('ttt-board');
+      if (!board) return;
+      board.innerHTML = '';
+      tttCells.forEach((val, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'aspect-square rounded-lg bg-[#211f1c] hover:bg-[#33302c] border border-[#3a3734] text-2xl font-black flex items-center justify-center transition';
+        btn.style.color = val === 'X' ? '#81b64c' : '#38bdf8';
+        btn.textContent = val;
+        btn.onclick = () => playTTT(idx);
+        board.appendChild(btn);
+      });
+    }
+
+    function checkTTTWinner(b) {
+      const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      for (const [a, c, d] of lines) {
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      }
+      return b.includes('') ? null : 'draw';
+    }
+
+    function playTTT(idx) {
+      if (tttOver || tttCells[idx]) return;
+      tttCells[idx] = 'X';
+      let win = checkTTTWinner(tttCells);
+      if (win) {
+        tttOver = true;
+        document.getElementById('ttt-status').textContent = win === 'X' ? 'You won! +10 XP' : 'Draw!';
+        store.gamesPlayed.unshift({
+          id: 'g_' + Date.now(),
+          game: 'Tic-Tac-Toe vs Bot',
+          result: win === 'X' ? 'Won (+10 XP)' : 'Draw',
+          timestamp: Date.now()
+        });
+        if (store.gamesPlayed.length > 30) store.gamesPlayed.pop();
+        if (win === 'X') { store.xp += 10; }
+        saveStore();
+        renderTTT();
+        return;
+      }
+      // Simple AI
+      const empty = tttCells.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+      if (empty.length) {
+        const pick = empty[Math.floor(Math.random() * empty.length)];
+        tttCells[pick] = 'O';
+      }
+      win = checkTTTWinner(tttCells);
+      if (win) {
+        tttOver = true;
+        document.getElementById('ttt-status').textContent = win === 'O' ? 'Bot won! Try again.' : 'Draw!';
+        store.gamesPlayed.unshift({
+          id: 'g_' + Date.now(),
+          game: 'Tic-Tac-Toe vs Bot',
+          result: win === 'O' ? 'Bot Won' : 'Draw',
+          timestamp: Date.now()
+        });
+        if (store.gamesPlayed.length > 30) store.gamesPlayed.pop();
+        saveStore();
+      }
+      renderTTT();
+    }
+
+    function resetTTT() {
+      tttCells = Array(9).fill('');
+      tttOver = false;
+      const statusEl = document.getElementById('ttt-status');
+      if (statusEl) statusEl.textContent = 'Your turn (X) vs world.net Bot (O)';
+      renderTTT();
+    }
+
+    /***********************************************************************
+     * 4. PUZZLES: RIDDLES & BRAIN TEASERS (18 Curated)
+     ***********************************************************************/
+    const RIDDLES = [
+      { id: 1, cat: 'Wordplay', diff: 'Easy', q: 'What has keys that open no locks?', a: 'keyboard', accept: ['a keyboard', 'piano', 'a piano'], hint: 'You might be typing on it right now—or playing music on it.' },
+      { id: 2, cat: 'Logic', diff: 'Easy', q: 'What has to be broken before you can use it?', a: 'egg', accept: ['an egg'], hint: 'Commonly found in the kitchen at breakfast.' },
+      { id: 3, cat: 'Wordplay', diff: 'Easy', q: 'What gets wet while drying?', a: 'towel', accept: ['a towel'], hint: 'You reach for it right after a shower.' },
+      { id: 4, cat: 'Logic', diff: 'Easy', q: 'What is full of holes but still holds water?', a: 'sponge', accept: ['a sponge'], hint: 'Used for washing dishes.' },
+      { id: 5, cat: 'Wordplay', diff: 'Medium', q: 'I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?', a: 'echo', accept: ['an echo'], hint: 'Shout in a canyon and you will hear me.' },
+      { id: 6, cat: 'Lateral Thinking', diff: 'Medium', q: 'The more of this there is, the less you see. What is it?', a: 'darkness', accept: ['dark', 'the dark'], hint: 'It fills a room when you turn off the light.' },
+      { id: 7, cat: 'Math', diff: 'Easy', q: 'What odd number becomes even when you take away one letter?', a: 'seven', accept: ['7'], hint: 'Remove the letter "S" from its spelling.' },
+      { id: 8, cat: 'Math', diff: 'Medium', q: 'A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost (in cents)?', a: '5', accept: ['5 cents', '0.05', '$0.05', 'five'], hint: 'If the ball were 10 cents, the bat would be $1.10 and the total $1.20.' },
+      { id: 9, cat: 'Logic', diff: 'Medium', q: 'What has cities, but no houses; forests, but no trees; and water, but no fish?', a: 'map', accept: ['a map'], hint: 'Explorers unfold it to navigate.' },
+      { id: 10, cat: 'Lateral Thinking', diff: 'Hard', q: 'A man pushes his car to a hotel and tells the owner he’s bankrupt. Why?', a: 'monopoly', accept: ['playing monopoly', 'he is playing monopoly', 'board game'], hint: 'He is not actually driving a real car.' },
+      { id: 11, cat: 'Wordplay', diff: 'Medium', q: 'What word in the English language is always spelled incorrectly?', a: 'incorrectly', accept: [], hint: 'Read the question very literally.' },
+      { id: 12, cat: 'Logic', diff: 'Easy', q: 'What goes up but never comes down?', a: 'age', accept: ['your age'], hint: 'It increases every birthday.' },
+      { id: 13, cat: 'Math', diff: 'Medium', q: 'If you multiply this number by any other number, the answer will always be the same. What number is it?', a: 'zero', accept: ['0'], hint: 'It represents nothing.' },
+      { id: 14, cat: 'Lateral Thinking', diff: 'Medium', q: 'Where does today come before yesterday?', a: 'dictionary', accept: ['a dictionary', 'in a dictionary'], hint: 'Think alphabetically.' },
+      { id: 15, cat: 'Logic', diff: 'Hard', q: 'I have branches, but no fruit, trunk, or leaves. What am I?', a: 'bank', accept: ['a bank'], hint: 'You keep money there.' },
+      { id: 16, cat: 'Wordplay', diff: 'Easy', q: 'What can you catch, but not throw?', a: 'cold', accept: ['a cold', 'flu'], hint: 'It makes you sneeze.' },
+      { id: 17, cat: 'Math', diff: 'Hard', q: 'I am a three-digit number. My tens digit is five more than my ones digit. My hundreds digit is eight less than my tens digit. What number am I?', a: '194', accept: [], hint: 'The tens digit must be 9 so that 9 - 8 = 1.' },
+      { id: 18, cat: 'Lateral Thinking', diff: 'Hard', q: 'You see a boat filled with people. It has not sunk, but when you look again you don’t see a single person on the boat. Why?', a: 'married', accept: ['all married', 'they are all married', 'everyone is married'], hint: 'Focus on the phrase "single person".' }
+    ];
+
+    let activeCategory = 'All';
+    let currentRiddleIdx = 0;
+
+    function getFilteredRiddles() {
+      if (activeCategory === 'All') return RIDDLES;
+      return RIDDLES.filter(r => r.cat === activeCategory);
+    }
+
+    function filterRiddles(cat) {
+      activeCategory = cat;
+      currentRiddleIdx = 0;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#81b64c] text-white';
+        } else {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white';
+        }
+      });
+      renderActiveRiddle();
+    }
+
+    function renderActiveRiddle() {
+      const list = getFilteredRiddles();
+      if (!list.length) return;
+      const r = list[currentRiddleIdx % list.length];
+
+      const catEl = document.getElementById('riddle-cat-badge');
+      if (catEl) catEl.textContent = r.cat;
+
+      const diffEl = document.getElementById('riddle-diff-badge');
+      if (diffEl) {
+        diffEl.textContent = r.diff;
+        diffEl.className = r.diff === 'Easy'
+          ? 'text-xs font-bold px-2.5 py-1 rounded bg-[#81b64c]/20 text-[#9dd467]'
+          : r.diff === 'Medium'
+            ? 'text-xs font-bold px-2.5 py-1 rounded bg-[#eab308]/20 text-[#fde047]'
+            : 'text-xs font-bold px-2.5 py-1 rounded bg-[#ef4444]/20 text-[#fca5a5]';
+      }
+
+      const solved = store.solvedRiddles.includes(r.id);
+      renderActiveRiddleStatusOnly(solved);
+
+      const qEl = document.getElementById('riddle-question');
+      if (qEl) qEl.textContent = r.q;
+
+      const hintBox = document.getElementById('riddle-hint-box');
+      if (hintBox) hintBox.classList.add('hidden');
+
+      const feedbackEl = document.getElementById('riddle-feedback');
+      if (feedbackEl) feedbackEl.classList.add('hidden');
+
+      const inputEl = document.getElementById('riddle-input');
+      if (inputEl) inputEl.value = '';
+    }
+
+    function showRiddleHint() {
+      const r = getFilteredRiddles()[currentRiddleIdx];
+      document.getElementById('riddle-hint-text').textContent = r.hint;
+      document.getElementById('riddle-hint-box').classList.remove('hidden');
+    }
+
+    function revealRiddleAnswer() {
+      const r = getFilteredRiddles()[currentRiddleIdx];
+      const fb = document.getElementById('riddle-feedback');
+      fb.className = 'rounded-lg p-4 mb-5 text-sm font-semibold bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#bae6fd]';
+      fb.textContent = `Answer: ${r.a.toUpperCase()}`;
+      fb.classList.remove('hidden');
+    }
+
+    function submitRiddleAnswer(e) {
+      e.preventDefault();
+      const input = document.getElementById('riddle-input').value.trim().toLowerCase().replace(/[^a-z0-9\s]/g, '');
+      if (!input) return;
+      const r = getFilteredRiddles()[currentRiddleIdx];
+      const valid = [r.a, ...r.accept].map(x => x.toLowerCase().replace(/[^a-z0-9\s]/g, ''));
+      const isCorrect = valid.some(v => input === v || (v.length >= 4 && input.includes(v)));
+
+      const fb = document.getElementById('riddle-feedback');
+      if (isCorrect) {
+        fb.className = 'rounded-lg p-4 mb-5 text-sm font-semibold bg-[#81b64c]/20 border border-[#81b64c]/50 text-[#bef264]';
+        if (!store.solvedRiddles.includes(r.id)) {
+          store.solvedRiddles.push(r.id);
+          store.riddleStreak += 1;
+          const pts = r.diff === 'Easy' ? 20 : r.diff === 'Medium' ? 35 : 50;
+          store.xp += pts;
+          fb.textContent = `Correct! The answer is "${r.a}". +${pts} XP 🎉`;
+          saveStore();
+        } else {
+          fb.textContent = `Correct! You've already solved this riddle.`;
+        }
+        renderActiveRiddleStatusOnly(true);
+      } else {
+        store.riddleStreak = 0;
+        saveStore();
+        fb.className = 'rounded-lg p-4 mb-5 text-sm font-semibold bg-[#ef4444]/15 border border-[#ef4444]/40 text-[#fca5a5]';
+        fb.textContent = `Not quite! Try again or click "Get Hint".`;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    function renderActiveRiddleStatusOnly(solved) {
+      const statusEl = document.getElementById('riddle-status-badge');
+      if (!statusEl) return;
+      statusEl.textContent = solved ? '✓ Solved' : 'Unsolved';
+      statusEl.className = solved ? 'text-xs font-bold text-[#81b64c]' : 'text-xs font-bold text-[#9b9895]';
+    }
+
+    function nextRiddle() {
+      const list = getFilteredRiddles();
+      currentRiddleIdx = (currentRiddleIdx + 1) % list.length;
+      renderActiveRiddle();
+    }
+
+    function prevRiddle() {
+      const list = getFilteredRiddles();
+      currentRiddleIdx = (currentRiddleIdx - 1 + list.length) % list.length;
+      renderActiveRiddle();
+    }
+
+    /***********************************************************************
+     * 5. LEARN: LIVE WIKIPEDIA EXPLORER
+     ***********************************************************************/
+    async function handleWikiSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('wiki-search-input').value.trim();
+      if (!q) return;
+      fetchWikiTopic(q);
+    }
+
+    async function fetchWikiTopic(query) {
+      const mainArea = document.getElementById('wiki-main-area');
+      document.getElementById('wiki-search-input').value = query;
+      mainArea.innerHTML = `
+        <div class="bg-[#262421] rounded-xl border border-[#383532] p-8 text-center">
+          <div class="inline-block w-8 h-8 border-4 border-[#38bdf8] border-t-transparent rounded-full animate-spin mb-3"></div>
+          <p class="text-sm font-semibold text-[#c3c2c1]">Fetching live Wikipedia knowledge for "${query}"...</p>
+        </div>`;
+
+      try {
+        // Direct summary lookup
+        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`;
+        let res = await fetch(summaryUrl);
+        let data = res.ok ? await res.json() : null;
+
+        // If not found directly, fall back to search API
+        if (!data || data.type === 'disambiguation' || !data.extract) {
+          const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*`;
+          const sRes = await fetch(searchUrl);
+          const sData = await sRes.json();
+          const first = sData?.query?.search?.[0];
+          if (first) {
+            const res2 = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(first.title)}`);
+            data = res2.ok ? await res2.json() : null;
+          }
+        }
+
+        if (!data || !data.extract) {
+          mainArea.innerHTML = `
+            <div class="bg-[#262421] rounded-xl border border-[#383532] p-8 text-center">
+              <p class="text-white font-bold">No Wikipedia article found for "${query}".</p>
+              <p class="text-xs text-[#9b9895] mt-1">Try another spelling or pick a suggested topic.</p>
+            </div>`;
+          return;
+        }
+
+        const article = {
+          title: data.title,
+          extract: data.extract,
+          description: data.description || 'Wikipedia Article',
+          thumbnail: data.thumbnail?.source || null,
+          url: data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(data.title)}`,
+          timestamp: Date.now()
+        };
+
+        logLearnedTopic(article);
+        renderWikiArticle(article);
+      } catch (err) {
+        mainArea.innerHTML = `
+          <div class="bg-[#262421] rounded-xl border border-[#ef4444]/40 p-6 text-center">
+            <p class="text-[#fca5a5] font-bold">Could not reach Wikipedia API.</p>
+            <p class="text-xs text-[#9b9895] mt-1">Check your internet connection and try again.</p>
+          </div>`;
+      }
+    }
+
+    function renderWikiArticle(art) {
+      const mainArea = document.getElementById('wiki-main-area');
+      const imgHtml = art.thumbnail
+        ? `<img src="${art.thumbnail}" alt="${art.title}" class="w-full sm:w-44 h-44 object-cover rounded-lg border border-[#3c3936] flex-shrink-0" onerror="this.style.display='none'" />`
+        : '';
+
+      mainArea.innerHTML = `
+        <article class="bg-[#262421] rounded-xl border border-[#383532] p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row gap-5">
+            ${imgHtml}
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#81b64c]/20 text-[#9dd467]">✓ Logged for Training</span>
+                <span class="text-xs text-[#9b9895]">${art.description}</span>
+              </div>
+              <h2 class="text-2xl font-black text-white mb-3">${art.title}</h2>
+              <p class="text-sm leading-relaxed text-[#d4d3d1]">${art.extract}</p>
+              <div class="flex flex-wrap gap-2.5 mt-5">
+                <a href="${art.url}" target="_blank" rel="noopener noreferrer" class="btn-dark px-4 py-2 rounded-lg text-xs inline-flex items-center gap-1.5">
+                  Read Full Article on Wikipedia ↗
+                </a>
+                <button onclick="navigate('train')" class="btn-green px-4 py-2 rounded-lg text-xs">
+                  Quiz Me on This →
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function logLearnedTopic(art) {
+      const existingIdx = store.learnHistory.findIndex(t => t.title.toLowerCase() === art.title.toLowerCase());
+      if (existingIdx !== -1) {
+        store.learnHistory[existingIdx] = { ...art, timestamp: Date.now() };
+      } else {
+        store.learnHistory.unshift(art);
+        store.xp += 15;
+        showToast(`Logged "${art.title}" to Learn History! +15 XP`);
+      }
+      if (store.learnHistory.length > 25) store.learnHistory.pop();
+      saveStore();
+      renderLearnHistory();
+    }
+
+    function renderLearnHistory() {
+      const list = document.getElementById('learn-history-list');
+      const countPill = document.getElementById('learn-count-pill');
+      if (countPill) countPill.textContent = store.learnHistory.length;
+      if (!list) return;
+      if (!store.learnHistory.length) {
+        list.innerHTML = `<div class="text-xs text-[#8b8987] italic py-4 text-center">No topics logged yet. Search something above!</div>`;
+        return;
+      }
+      list.innerHTML = store.learnHistory.map(item => `
+        <button onclick="fetchWikiTopic('${item.title.replace(/'/g, "\\'")}')" class="w-full text-left p-2.5 rounded-lg bg-[#211f1c] hover:bg-[#322f2b] border border-[#322f2c] transition">
+          <div class="text-xs font-bold text-white truncate">${item.title}</div>
+          <div class="text-[10px] text-[#8b8987] truncate">${item.description || 'Wikipedia'}</div>
+        </button>
+      `).join('');
+    }
+
+    /***********************************************************************
+     * 6. TRAIN: PERSONALIZED RECALL QUIZ ENGINE (Synced with Learn)
+     ***********************************************************************/
+    let activeQuiz = null;
+
+    function loadStarterPack() {
+      const starters = [
+        {
+          title: 'Quantum computing',
+          description: 'Computing using quantum-mechanical phenomena',
+          extract: 'Quantum computing is a multidisciplinary field comprising aspects of computer science, physics, and mathematics that utilizes quantum mechanics to solve complex problems faster than on classical computers. It uses qubits which can exist in superposition.',
+          timestamp: Date.now()
+        },
+        {
+          title: 'Black hole',
+          description: 'Region of spacetime with extreme gravity',
+          extract: 'A black hole is a region of spacetime where gravity is so strong that nothing, including light and other electromagnetic waves, is capable of possessing enough energy to escape it. The boundary of no escape is called the event horizon.',
+          timestamp: Date.now() - 1000
+        },
+        {
+          title: 'Ancient Rome',
+          description: 'Ancient Roman civilization',
+          extract: 'Ancient Rome was a civilization that grew from the city of Rome on the Italian Peninsula beginning in the 8th century BC. It expanded to become one of the largest empires in the ancient world, renowned for its law, engineering, and concrete architecture.',
+          timestamp: Date.now() - 2000
+        }
+      ];
+      starters.forEach(s => {
+        if (!store.learnHistory.some(t => t.title === s.title)) store.learnHistory.push(s);
+      });
+      saveStore();
+      renderTrainHub();
+      showToast('Starter pack loaded into your Train hub!');
+    }
+
+    function generateQuizFromLearn() {
+      if (!store.learnHistory.length) return null;
+      const topic = store.learnHistory[Math.floor(Math.random() * store.learnHistory.length)];
+      const words = topic.extract
+        .split(/\s+/)
+        .map(w => w.replace(/[^a-zA-Z]/g, ''))
+        .filter(w => w.length >= 6 && !topic.title.toLowerCase().includes(w.toLowerCase()));
+
+      const uniqueWords = [...new Set(words)];
+      const answer = uniqueWords.length ? uniqueWords[Math.floor(Math.random() * Math.min(uniqueWords.length, 10))] : 'science';
+      const blanked = topic.extract.replace(new RegExp(`\\b${answer}\\b`, 'i'), '__________');
+
+      const distractors = ['velocity', 'algorithm', 'empire', 'gravity', 'molecule', 'strategy', 'horizon', 'quantum']
+        .filter(d => d.toLowerCase() !== answer.toLowerCase())
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
+      return { topic: topic.title, prompt: blanked.slice(0, 260) + (blanked.length > 260 ? '...' : ''), answer, options };
+    }
+
+    function renderTrainHub() {
+      const correct = store.trainStats.correct;
+      const total = store.trainStats.total;
+      const pct = total > 0 ? Math.min(100, Math.round((correct / total) * 100)) : 0;
+
+      document.getElementById('train-correct-stat').textContent = correct;
+      document.getElementById('train-total-stat').textContent = total;
+      document.getElementById('train-mastery-pct').textContent = `${pct}%`;
+      document.getElementById('train-mastery-bar').style.width = `${pct}%`;
+
+      const ws = document.getElementById('train-workspace');
+      if (!store.learnHistory.length) {
+        ws.innerHTML = `
+          <div class="bg-[#262421] rounded-xl border border-[#383532] p-10 text-center max-w-2xl">
+            <div class="text-5xl mb-3">📚</div>
+            <h3 class="text-xl font-black text-white">Your Personal Trainer is Empty</h3>
+            <p class="text-sm text-[#a6a4a1] mt-2">Search and read any topic in <strong>Learn</strong> first, and we'll automatically turn it into personalized recall quizzes here.</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+              <button onclick="navigate('learn')" class="btn-green px-6 py-2.5 rounded-lg text-sm">Go to Learn</button>
+              <button onclick="loadStarterPack()" class="btn-dark px-5 py-2.5 rounded-lg text-sm">Load Starter Topics</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (!activeQuiz) activeQuiz = generateQuizFromLearn();
+      const q = activeQuiz;
+
+      ws.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-6">
+          <div class="bg-[#262421] rounded-xl border border-[#383532] p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#38bdf8]/15 text-[#38bdf8]">Topic: ${q.topic}</span>
+              <span class="text-xs font-semibold text-[#9b9895]">Fill in the blank</span>
+            </div>
+            <p class="text-base sm:text-lg font-medium text-[#f1f1f1] leading-relaxed bg-[#1f1d1a] p-4 rounded-lg border border-[#322f2c] mb-5">
+              "${q.prompt}"
+            </p>
+            <div id="train-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map(opt => `
+                <button onclick="answerTrainQuiz('${opt.replace(/'/g, "\\'")}')" class="btn-dark py-3 px-4 rounded-lg text-sm text-left hover:border-[#81b64c]">
+                  ${opt}
+                </button>`).join('')}
+            </div>
+            <div id="train-feedback" class="hidden mt-4 p-3.5 rounded-lg text-sm font-semibold"></div>
+            <div class="flex justify-end mt-5">
+              <button onclick="nextTrainQuiz()" class="btn-green px-5 py-2 rounded-lg text-xs">Next Personalized Drill →</button>
+            </div>
+          </div>
+
+          <div class="bg-[#262421] rounded-xl border border-[#383532] p-4 h-fit">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#bababa] mb-3">Queued for Review (${store.learnHistory.length})</h3>
+            <div class="flex flex-col gap-2 max-h-[300px] overflow-y-auto">
+              ${store.learnHistory.slice(0, 10).map(t => `
+                <div class="text-xs font-semibold text-[#d4d3d1] bg-[#211f1c] px-3 py-2 rounded border border-[#302e2b] truncate">
+                  • ${t.title}
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function answerTrainQuiz(selected) {
+      if (!activeQuiz) return;
+      const fb = document.getElementById('train-feedback');
+      store.trainStats.total += 1;
+      if (selected.toLowerCase() === activeQuiz.answer.toLowerCase()) {
+        store.trainStats.correct += 1;
+        store.xp += 25;
+        fb.className = 'mt-4 p-3.5 rounded-lg text-sm font-semibold bg-[#81b64c]/20 border border-[#81b64c]/50 text-[#bef264]';
+        fb.textContent = `Spot on! "${activeQuiz.answer}" is correct. +25 XP 💪`;
+      } else {
+        fb.className = 'mt-4 p-3.5 rounded-lg text-sm font-semibold bg-[#ef4444]/15 border border-[#ef4444]/40 text-[#fca5a5]';
+        fb.textContent = `Close! The correct word from "${activeQuiz.topic}" was "${activeQuiz.answer}".`;
+      }
+      fb.classList.remove('hidden');
+      saveStore();
+      document.getElementById('train-correct-stat').textContent = store.trainStats.correct;
+      document.getElementById('train-total-stat').textContent = store.trainStats.total;
+      const pct = Math.min(100, Math.round((store.trainStats.correct / store.trainStats.total) * 100));
+      document.getElementById('train-mastery-pct').textContent = `${pct}%`;
+      document.getElementById('train-mastery-bar').style.width = `${pct}%`;
+    }
+
+    function nextTrainQuiz() {
+      activeQuiz = generateQuizFromLearn();
+      renderTrainHub();
+    }
+
+    /***********************************************************************
+     * 7. WATCH: SOCIAL VIDEO FEED
+     ***********************************************************************/
+    let watchLayout = 'grid';
+    let openCommentsId = null;
+
+    function setWatchLayout(layout) {
+      watchLayout = layout;
+      const container = document.getElementById('watch-container');
+      container.className = layout === 'feed'
+        ? 'flex flex-col gap-5 max-w-xl mx-auto'
+        : 'grid grid-cols-1 md:grid-cols-2 gap-5';
+      renderWatchFeed();
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function renderWatchFeed() {
+      const container = document.getElementById('watch-container');
+      if (!container) return;
+      container.innerHTML = store.watchPosts.map(vid => {
+        const liked = store.watchLikes.includes(vid.id);
+        const bookmarked = store.watchBookmarks.includes(vid.id);
+        const mediaHtml = vid.youtubeId
+          ? `<iframe class="w-full aspect-video" src="https://www.youtube.com/embed/${vid.youtubeId}" allowfullscreen loading="lazy"></iframe>`
+          : `<div onclick="showToast('Playing: ${vid.title.replace(/'/g, "\\'")}')" class="w-full aspect-video ${vid.theme || 'vid-bg-tech'} relative flex flex-col items-center justify-center cursor-pointer group p-6 text-center">
+              <div class="w-14 h-14 rounded-full bg-[#81b64c] flex items-center justify-center text-white text-xl pl-1 shadow-xl pulse-ring group-hover:scale-110 transition">▶</div>
+              <div class="mt-3 text-xs font-bold text-white/80 tracking-wider uppercase">${vid.views || '1K'} views • ${vid.duration || '1:00'}</div>
+            </div>`;
+
+        const showComments = openCommentsId === vid.id;
+        return `
+          <div class="bg-[#262421] rounded-xl border border-[#383532] overflow-hidden shadow-xl flex flex-col">
+            ${mediaHtml}
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#81b64c]">${vid.creator}</span>
+                <button onclick="toggleBookmark('${vid.id}')" class="text-xs font-bold ${bookmarked ? 'text-[#facc15]' : 'text-[#8b8987] hover:text-white'}">
+                  ${bookmarked ? '★ Saved' : '☆ Save'}
+                </button>
+              </div>
+              <h3 class="font-extrabold text-base text-white leading-snug">${vid.title}</h3>
+              <p class="text-xs text-[#bababa]">${vid.caption}</p>
+
+              <div class="flex items-center gap-4 pt-2 mt-1 border-t border-[#34322e] text-xs font-bold">
+                <button onclick="toggleLike('${vid.id}')" class="flex items-center gap-1 ${liked ? 'text-[#f43f5e]' : 'text-[#c3c2c1] hover:text-white'}">
+                  ${liked ? '❤️' : '🤍'} ${vid.likes + (liked ? 1 : 0)}
+                </button>
+                <button onclick="toggleComments('${vid.id}')" class="flex items-center gap-1 text-[#c3c2c1] hover:text-white">
+                  💬 ${(vid.comments || []).length}
+                </button>
+                <button onclick="showToast('Share link copied!')" class="flex items-center gap-1 text-[#c3c2c1] hover:text-white ml-auto">
+                  ↗ Share
+                </button>
+              </div>
+
+              ${showComments ? `
+                <div class="mt-2 pt-3 border-t border-[#34322e] flex flex-col gap-2">
+                  <div class="flex flex-col gap-1.5 max-h-32 overflow-y-auto">
+                    ${(vid.comments || []).map(c => `
+                      <div class="text-xs bg-[#1f1d1a] px-2.5 py-1.5 rounded">
+                        <span class="font-bold text-[#38bdf8]">${c.user}</span> <span class="text-[#d4d3d1]">${c.text}</span>
+                      </div>`).join('') || '<div class="text-xs text-[#8b8987] italic">Be the first to comment!</div>'}
+                  </div>
+                  <form onsubmit="addComment(event, '${vid.id}')" class="flex gap-1.5">
+                    <input type="text" placeholder="Write a comment..." class="flex-1 bg-[#1b1916] border border-[#42403c] rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#81b64c]" />
+                    <button type="submit" class="btn-green px-3 py-1.5 rounded text-xs">Post</button>
+                  </form>
+                </div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleLike(id) {
+      const idx = store.watchLikes.indexOf(id);
+      if (idx === -1) store.watchLikes.push(id);
+      else store.watchLikes.splice(idx, 1);
+      saveStore();
+      renderWatchFeed();
+    }
+
+    function toggleBookmark(id) {
+      const idx = store.watchBookmarks.indexOf(id);
+      if (idx === -1) { store.watchBookmarks.push(id); showToast('Video saved to bookmarks'); }
+      else store.watchBookmarks.splice(idx, 1);
+      saveStore();
+      renderWatchFeed();
+    }
+
+    function toggleComments(id) {
+      openCommentsId = openCommentsId === id ? null : id;
+      renderWatchFeed();
+    }
+
+    function addComment(e, id) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const text = input.value.trim();
+      if (!text) return;
+      const vid = store.watchPosts.find(v => v.id === id);
+      if (vid) {
+        vid.comments = vid.comments || [];
+        vid.comments.push({ user: '@you', text });
+        saveStore();
+        renderWatchFeed();
+      }
+    }
+
+    function openPostVideoModal() {
+      document.getElementById('post-video-modal').classList.remove('hidden');
+    }
+    function closePostVideoModal() {
+      document.getElementById('post-video-modal').classList.add('hidden');
+    }
+
+    function submitNewVideo(e) {
+      e.preventDefault();
+      const title = document.getElementById('vid-title-input').value.trim();
+      const url = document.getElementById('vid-url-input').value.trim();
+      const caption = document.getElementById('vid-caption-input').value.trim();
+      const ytId = extractYouTubeId(url);
+      const themes = ['vid-bg-space', 'vid-bg-tech', 'vid-bg-science', 'vid-bg-history'];
+
+      store.watchPosts.unshift({
+        id: 'v_' + Date.now(),
+        title,
+        creator: '@you',
+        caption: caption || 'Shared on world.net Watch!',
+        duration: 'New',
+        theme: themes[Math.floor(Math.random() * themes.length)],
+        views: '1',
+        likes: 0,
+        comments: [],
+        youtubeId: ytId
+      });
+      saveStore();
+      closePostVideoModal();
+      e.target.reset();
+      renderWatchFeed();
+      showToast('Video posted to Watch feed!');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAllStatsUI();
+      renderTTT();
+      renderActiveRiddle();
+      renderLearnHistory();
+      renderWatchFeed();
+      initSidebarFlyouts();
+      renderCommunitySection('friends');
+      renderOtherSection('collections');
+    });
+
+    /***********************************************************************
+     * 8. SIDEBAR HOVER FLYOUT SUB-MENUS (Desktop)
+     ***********************************************************************/
+    const FLYOUT_MENUS = {
+      play: [
+        { type: 'item', icon: '⚡', label: 'Play Hub', action: () => navigate('play') },
+        { type: 'item', icon: '🎯', label: 'Tic-Tac-Toe Warmup', action: () => navigate('play') },
+        { type: 'item', icon: '🧩', label: 'Daily Riddles', action: () => navigate('puzzles') },
+        { type: 'divider' },
+        { type: 'item', icon: '📅', label: 'Year in world.net 2026', action: () => navigate('year') }
+      ],
+      puzzles: [
+        { type: 'item', icon: '🧩', label: 'All Riddles', action: () => { navigate('puzzles'); filterRiddles('All'); } },
+        { type: 'item', icon: '🧠', label: 'Logic Puzzles', action: () => { navigate('puzzles'); filterRiddles('Logic'); } },
+        { type: 'item', icon: '📝', label: 'Wordplay', action: () => { navigate('puzzles'); filterRiddles('Wordplay'); } },
+        { type: 'item', icon: '🔢', label: 'Math Teasers', action: () => { navigate('puzzles'); filterRiddles('Math'); } },
+        { type: 'item', icon: '💡', label: 'Lateral Thinking', action: () => { navigate('puzzles'); filterRiddles('Lateral Thinking'); } }
+      ],
+      learn: [
+        { type: 'item', icon: '🎓', label: 'Wikipedia Explorer', action: () => navigate('learn') },
+        { type: 'divider' },
+        { type: 'label', text: 'Quick Topics' },
+        { type: 'item', icon: '⚛️', label: 'Quantum Computing', action: () => { navigate('learn'); fetchWikiTopic('Quantum computing'); } },
+        { type: 'item', icon: '🌌', label: 'Black Holes', action: () => { navigate('learn'); fetchWikiTopic('Black hole'); } },
+        { type: 'item', icon: '🏛️', label: 'Ancient Rome', action: () => { navigate('learn'); fetchWikiTopic('Ancient Rome'); } },
+        { type: 'item', icon: '🤖', label: 'Artificial Intelligence', action: () => { navigate('learn'); fetchWikiTopic('Artificial intelligence'); } }
+      ],
+      train: [
+        { type: 'item', icon: '🏋️', label: 'Personalized Drills', action: () => navigate('train') },
+        { type: 'item', icon: '📦', label: 'Load Starter Pack', action: () => { navigate('train'); loadStarterPack(); } },
+        { type: 'item', icon: '📊', label: 'Mastery Stats', action: () => navigate('year') }
+      ],
+      watch: [
+        { type: 'item', icon: '📺', label: 'Video Grid', action: () => { navigate('watch'); setWatchLayout('grid'); } },
+        { type: 'item', icon: '📱', label: 'Vertical Feed', action: () => { navigate('watch'); setWatchLayout('feed'); } },
+        { type: 'divider' },
+        { type: 'item', icon: '➕', label: 'Post a Video', action: () => { navigate('watch'); openPostVideoModal(); } }
+      ],
+      community: [
+        // Section 1
+        { type: 'item', icon: '👥', label: 'Friends', action: () => openCommunityTab('friends') },
+        { type: 'item', icon: '🛡️', label: 'Clubs', action: () => openCommunityTab('clubs') },
+        { type: 'item', icon: '📍', label: 'Local Hub', action: () => openCommunityTab('local-hub') },
+        { type: 'item', icon: '🌍', label: 'Members', action: () => openCommunityTab('members') },
+        { type: 'item', icon: '🧑‍🏫', label: 'Coaches', action: () => openCommunityTab('coaches') },
+        { type: 'divider' },
+        // Section 2 (Top Players, Ratings, Leaderboards, and News removed)
+        { type: 'item', icon: '📡', label: 'world.net Today', action: () => openCommunityTab('worldnet-today') },
+        { type: 'item', icon: '📄', label: 'Articles', action: () => openCommunityTab('articles') },
+        { type: 'item', icon: '✍️', label: 'Blogs', action: () => openCommunityTab('blogs') },
+        { type: 'item', icon: '💬', label: 'Forums', action: () => openCommunityTab('forums') },
+        { type: 'divider' },
+        // Section 3: Your Clubs
+        { type: 'label', text: 'Your Clubs' },
+        { type: 'item', icon: '⭐', label: 'CCC club', action: () => openCommunityTab('club-ccc') },
+        { type: 'item', icon: '🌐', label: 'world.net Community', action: () => openCommunityTab('club-worldnet') },
+        { type: 'item', icon: '♛', label: 'Union Of Chess Masters', action: () => openCommunityTab('club-union') }
+      ],
+      other: [
+        { type: 'item', icon: '🗂️', label: 'Collections', action: () => openOtherSection('collections') },
+        { type: 'item', icon: '✅', label: 'Rules', action: () => openOtherSection('rules') },
+        { type: 'item', icon: '🧭', label: 'Explorer', action: () => openOtherSection('explorer') },
+        { type: 'item', icon: '🗳️', label: 'Vote Chess', action: () => openOtherSection('vote-chess') },
+        { type: 'divider' },
+        { type: 'item', icon: '🌗', label: 'Toggle Dark / Light Theme', action: () => toggleTheme() },
+        { type: 'item', icon: '💎', label: 'Upgrade', action: () => openUpgradeModal() }
+      ]
+    };
+
+    let flyoutHideTimer = null;
+
+    function initSidebarFlyouts() {
+      Object.keys(FLYOUT_MENUS).forEach(key => {
+        const btn = document.getElementById(`nav-${key}`);
+        if (!btn) return;
+        btn.addEventListener('mouseenter', () => {
+          if (window.innerWidth < 768) return;
+          showFlyout(key);
+        });
+        btn.addEventListener('mouseleave', scheduleHideFlyout);
+      });
+    }
+
+    function showFlyout(key) {
+      clearTimeout(flyoutHideTimer);
+      const panel = document.getElementById('sidebar-flyout');
+      const items = FLYOUT_MENUS[key];
+      if (!panel || !items) return;
+
+      panel.innerHTML = items.map((entry, idx) => {
+        if (entry.type === 'divider') return `<div class="flyout-divider"></div>`;
+        if (entry.type === 'label') return `<div class="flyout-section-label">${entry.text}</div>`;
+        return `
+          <button class="flyout-item" onclick="triggerFlyoutAction('${key}', ${idx})">
+            <span class="w-5 text-center text-base leading-none">${entry.icon}</span>
+            <span class="truncate">${entry.label}</span>
+          </button>`;
+      }).join('');
+      panel.style.display = 'block';
+    }
+
+    function triggerFlyoutAction(key, idx) {
+      const entry = FLYOUT_MENUS[key]?.[idx];
+      if (entry && typeof entry.action === 'function') entry.action();
+      hideFlyoutNow();
+    }
+
+    function keepFlyoutOpen() {
+      clearTimeout(flyoutHideTimer);
+    }
+
+    function scheduleHideFlyout() {
+      clearTimeout(flyoutHideTimer);
+      flyoutHideTimer = setTimeout(() => {
+        const panel = document.getElementById('sidebar-flyout');
+        if (panel) panel.style.display = 'none';
+      }, 180);
+    }
+
+    function hideFlyoutNow() {
+      clearTimeout(flyoutHideTimer);
+      const panel = document.getElementById('sidebar-flyout');
+      if (panel) panel.style.display = 'none';
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      showToast(isLight ? 'Switched to Light Mode' : 'Switched to Dark Slate Mode');
+    }
+
+    /***********************************************************************
+     * 9. COMMUNITY INTERACTIVE TABS & CONTENT
+     ***********************************************************************/
+    const COMMUNITY_TABS = [
+      { id: 'friends', label: 'Friends', icon: '👥' },
+      { id: 'clubs', label: 'Clubs', icon: '🛡️' },
+      { id: 'local-hub', label: 'Local Hub', icon: '📍' },
+      { id: 'members', label: 'Members', icon: '🌍' },
+      { id: 'coaches', label: 'Coaches', icon: '🧑‍🏫' },
+      { id: 'worldnet-today', label: 'world.net Today', icon: '📡' },
+      { id: 'articles', label: 'Articles', icon: '📄' },
+      { id: 'blogs', label: 'Blogs', icon: '✍️' },
+      { id: 'forums', label: 'Forums', icon: '💬' },
+      { id: 'club-ccc', label: 'CCC club', icon: '⭐' },
+      { id: 'club-worldnet', label: 'world.net Community', icon: '🌐' },
+      { id: 'club-union', label: 'Union Of Chess Masters', icon: '♛' }
+    ];
+
+    let activeCommunityTab = 'friends';
+
+    function openCommunityTab(tabId) {
+      activeCommunityTab = tabId;
+      navigate('community');
+      renderCommunitySection(tabId);
+    }
+
+    function renderCommunitySection(tabId) {
+      activeCommunityTab = tabId || 'friends';
+      const tabObj = COMMUNITY_TABS.find(t => t.id === activeCommunityTab) || COMMUNITY_TABS[0];
+      const badge = document.getElementById('community-active-badge');
+      if (badge) badge.textContent = `${tabObj.icon} ${tabObj.label}`;
+
+      const tabsEl = document.getElementById('community-tabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = COMMUNITY_TABS.map(t => `
+          <button onclick="renderCommunitySection('${t.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold transition ${
+              t.id === activeCommunityTab
+                ? 'bg-[#81b64c] text-white'
+                : 'bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white'
+            }">
+            ${t.icon} ${t.label}
+          </button>`).join('');
+      }
+
+      const contentEl = document.getElementById('community-content');
+      if (!contentEl) return;
+
+      const views = {
+        friends: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${['@maya_logic', '@dev_arjun', '@nina_reads'].map((u, i) => `
+              <div class="bg-[#262421] border border-[#383532] rounded-xl p-4 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-white text-sm">${u}</div>
+                  <div class="text-xs text-[#81b64c]">${i === 0 ? 'Online • Solving Riddles' : i === 1 ? 'Online • Reading Wiki' : 'Away • 12m ago'}</div>
+                </div>
+                <button onclick="showToast('Message sent to ${u}')" class="btn-dark px-3 py-1.5 rounded-lg text-xs">Chat</button>
+              </div>`).join('')}
+          </div>`,
+        clubs: `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${[
+              { id: 'club-ccc', name: 'CCC club', desc: 'Daily puzzles, friendly chat, and study nights.', members: '14,280' },
+              { id: 'club-worldnet', name: 'world.net Community', desc: 'Official hub for all learners, creators & solvers.', members: '48,910' },
+              { id: 'club-union', name: 'Union Of Chess Masters', desc: 'Tactics discussions, endgames, and strategy notes.', members: '9,412' }
+            ].map(c => `
+              <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <h3 class="font-extrabold text-white text-base">${c.name}</h3>
+                  <p class="text-xs text-[#9b9895] mt-1">${c.desc}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-[#34322e]">
+                  <span class="text-xs font-bold text-[#81b64c]">${c.members} members</span>
+                  <button onclick="renderCommunitySection('${c.id}')" class="btn-green px-3 py-1.5 rounded-lg text-xs">Open Club</button>
+                </div>
+              </div>`).join('')}
+          </div>`,
+        'local-hub': `
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-6">
+            <h3 class="font-extrabold text-white text-lg mb-1">📍 Local Hub — Mumbai</h3>
+            <p class="text-xs text-[#9b9895] mb-4">Meetups, study cafes, and weekend puzzle nights near you.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-[#211f1c] p-4 rounded-lg border border-[#33302c]">
+                <div class="font-bold text-white text-sm">Bandra Brain-Teaser Meetup</div>
+                <div class="text-xs text-[#81b64c] mt-1">Saturday • 5:00 PM IST</div>
+              </div>
+              <div class="bg-[#211f1c] p-4 rounded-lg border border-[#33302c]">
+                <div class="font-bold text-white text-sm">Powai Wikipedia &amp; Coffee Circle</div>
+                <div class="text-xs text-[#38bdf8] mt-1">Sunday • 10:30 AM IST</div>
+              </div>
+            </div>
+          </div>`,
+        members: `
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-6">
+            <h3 class="font-extrabold text-white text-lg mb-3">🌍 Active Members</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${['@astro_maya', '@leo_dev', '@sara_ai', '@arch_sam', '@mind_gym', '@cosmos_daily'].map(m => `
+                <div class="bg-[#211f1c] px-4 py-3 rounded-lg border border-[#33302c] flex items-center justify-between">
+                  <span class="text-sm font-bold text-white">${m}</span>
+                  <button onclick="showToast('Following ${m}')" class="text-xs font-bold text-[#81b64c] hover:underline">+ Follow</button>
+                </div>`).join('')}
+            </div>
+          </div>`,
+        coaches: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${[
+              { name: 'Coach Rohan', specialty: 'Logic & Lateral Thinking', exp: '8 yrs' },
+              { name: 'Coach Elena', specialty: 'Memory & Fast Recall', exp: '6 yrs' }
+            ].map(c => `
+              <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-white">${c.name}</div>
+                  <div class="text-xs text-[#38bdf8]">${c.specialty} • ${c.exp}</div>
+                </div>
+                <button onclick="showToast('Requested session with ${c.name}')" class="btn-green px-4 py-2 rounded-lg text-xs">Book</button>
+              </div>`).join('')}
+          </div>`,
+        'worldnet-today': `
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-6">
+            <div class="text-xs font-bold text-[#81b64c] uppercase tracking-wider mb-1">Daily Highlight</div>
+            <h3 class="text-xl font-black text-white">📡 world.net Today</h3>
+            <p class="text-sm text-[#c3c2c1] mt-2">Today's featured challenge: Solve 3 Hard riddles in Puzzles, read 1 Wikipedia article in Learn, and turn it into a quick recall quiz in Train!</p>
+          </div>`,
+        articles: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-[#262421] border border-[#383532] rounded-xl p-5">
+              <div class="text-xs font-bold text-[#38bdf8] mb-1">Learning Science</div>
+              <h4 class="font-bold text-white">Why Active Recall Beats Re-Reading</h4>
+              <p class="text-xs text-[#9b9895] mt-1">How fill-in-the-blank quizzes lock facts into long-term memory.</p>
+            </div>
+            <div class="bg-[#262421] border border-[#383532] rounded-xl p-5">
+              <div class="text-xs font-bold text-[#f58220] mb-1">Puzzle Craft</div>
+              <h4 class="font-bold text-white">Breaking Down Lateral Thinking Riddles</h4>
+              <p class="text-xs text-[#9b9895] mt-1">Spot hidden assumptions before jumping to the obvious answer.</p>
+            </div>
+          </div>`,
+        blogs: `
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-6">
+            <h3 class="font-extrabold text-white text-lg mb-2">✍️ Community Blogs</h3>
+            <p class="text-sm text-[#bababa]">Share your favorite Wikipedia rabbit holes, riddle streaks, and learning setups with everyone on world.net.</p>
+          </div>`,
+        forums: `
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 flex flex-col gap-3">
+            ${[
+              { title: 'Best Wikipedia article you read this week?', replies: 42 },
+              { title: 'Drop your favorite impossible brain teaser!', replies: 29 },
+              { title: 'Tips for keeping a 10+ riddle streak alive', replies: 18 }
+            ].map(f => `
+              <div class="bg-[#211f1c] border border-[#33302c] rounded-lg p-3.5 flex items-center justify-between">
+                <span class="text-sm font-bold text-white">${f.title}</span>
+                <span class="text-xs font-bold text-[#81b64c]">${f.replies} replies</span>
+              </div>`).join('')}
+          </div>`,
+        'club-ccc': renderClubPanel('CCC club', '⭐', '14,280 members', 'Daily puzzles, collaborative trivia, and community events.'),
+        'club-worldnet': renderClubPanel('world.net Community', '🌐', '48,910 members', 'The official club for every solver, reader, and creator on world.net.'),
+        'club-union': renderClubPanel('Union Of Chess Masters', '♛', '9,412 members', 'Classic tactics, endgame theory, and deep strategy conversations.')
+      };
+
+      contentEl.innerHTML = views[activeCommunityTab] || views.friends;
+    }
+
+    function renderClubPanel(name, icon, members, desc) {
+      return `
+        <div class="bg-[#262421] border border-[#383532] rounded-xl p-6 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-[#81b64c]/15 flex items-center justify-center text-2xl">${icon}</div>
+              <div>
+                <h3 class="text-xl font-black text-white">${name}</h3>
+                <div class="text-xs font-bold text-[#81b64c]">${members}</div>
+              </div>
+            </div>
+            <button onclick="showToast('Welcome to ${name}!')" class="btn-green px-4 py-2 rounded-lg text-xs">Club Chat</button>
+          </div>
+          <p class="text-sm text-[#c3c2c1]">${desc}</p>
+        </div>`;
+    }
+
+    /***********************************************************************
+     * 10. OTHER HUB: COLLECTIONS, RULES, EXPLORER & VOTE OPINIONS
+     ***********************************************************************/
+    let activeOtherTab = 'collections';
+
+    function openOtherSection(tabId) {
+      activeOtherTab = tabId || 'collections';
+      navigate('other');
+      renderOtherSection(activeOtherTab);
+    }
+
+    function renderOtherSection(tabId) {
+      activeOtherTab = tabId || 'collections';
+      const meta = {
+        collections: '🗂️ Collections',
+        rules: '✅ Rules',
+        explorer: '🧭 Explorer',
+        'vote-chess': '🗳️ Vote Opinions'
+      };
+      const badge = document.getElementById('other-active-badge');
+      if (badge) badge.textContent = meta[activeOtherTab] || '🗂️ Collections';
+
+      document.querySelectorAll('.other-tab-pill').forEach(btn => {
+        if (btn.dataset.otherTab === activeOtherTab) {
+          btn.className = 'other-tab-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#81b64c] text-white';
+        } else {
+          btn.className = 'other-tab-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white';
+        }
+      });
+
+      const container = document.getElementById('other-content');
+      if (!container) return;
+
+      if (activeOtherTab === 'collections') {
+        renderCollectionsTab(container);
+      } else if (activeOtherTab === 'rules') {
+        renderRulesTab(container);
+      } else if (activeOtherTab === 'explorer') {
+        renderExplorerTab(container);
+      } else if (activeOtherTab === 'vote-chess') {
+        renderVoteOpinionsTab(container);
+      }
+    }
+
+    function renderCollectionsTab(container) {
+      const lessons = store.learnHistory || [];
+      const games = store.gamesPlayed || [];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Lessons Collection -->
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-black text-white flex items-center gap-2">
+                <span>🎓</span> Lessons Learned (${lessons.length})
+              </h3>
+              <button onclick="navigate('learn')" class="text-xs font-bold text-[#38bdf8] hover:underline">+ Learn More</button>
+            </div>
+            ${lessons.length ? `
+              <div class="flex flex-col gap-2.5 max-h-[360px] overflow-y-auto">
+                ${lessons.map(item => `
+                  <div class="bg-[#211f1c] border border-[#33302c] rounded-lg p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-white truncate">${item.title}</div>
+                      <div class="text-xs text-[#9b9895] truncate">${item.description || 'Wikipedia Lesson'}</div>
+                    </div>
+                    <button onclick="fetchWikiTopic('${item.title.replace(/'/g, "\\'")}'); navigate('learn');" class="btn-dark px-3 py-1.5 rounded text-xs flex-shrink-0">
+                      Revisit
+                    </button>
+                  </div>`).join('')}
+              </div>` : `
+              <div class="bg-[#211f1c] border border-dashed border-[#3c3936] rounded-lg p-6 text-center">
+                <p class="text-xs text-[#9b9895]">No lessons saved yet. Search topics in <strong>Learn</strong> to build your collection.</p>
+              </div>`}
+          </div>
+
+          <!-- Games Played Collection -->
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-black text-white flex items-center gap-2">
+                <span>🎮</span> Games Played (${games.length + store.solvedRiddles.length})
+              </h3>
+              <button onclick="navigate('play')" class="text-xs font-bold text-[#81b64c] hover:underline">+ Play Game</button>
+            </div>
+            <div class="flex flex-col gap-2.5 max-h-[360px] overflow-y-auto">
+              ${games.map(g => `
+                <div class="bg-[#211f1c] border border-[#33302c] rounded-lg p-3 flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-bold text-white">${g.game}</div>
+                    <div class="text-xs text-[#9b9895]">${new Date(g.timestamp).toLocaleDateString()}</div>
+                  </div>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded bg-[#81b64c]/15 text-[#9dd467]">${g.result}</span>
+                </div>`).join('')}
+              ${store.solvedRiddles.map(rid => {
+                const rObj = RIDDLES.find(x => x.id === rid);
+                return `
+                  <div class="bg-[#211f1c] border border-[#33302c] rounded-lg p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-sm font-bold text-white">Riddle #${rid}: ${rObj ? rObj.cat : 'Brain Teaser'}</div>
+                      <div class="text-xs text-[#9b9895]">Puzzles Hub</div>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-[#f58220]/15 text-[#f58220]">Solved</span>
+                  </div>`;
+              }).join('')}
+              ${(!games.length && !store.solvedRiddles.length) ? `
+                <div class="bg-[#211f1c] border border-dashed border-[#3c3936] rounded-lg p-6 text-center">
+                  <p class="text-xs text-[#9b9895]">No games or riddles completed yet. Play a round of Tic-Tac-Toe or solve a riddle!</p>
+                </div>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderRulesTab(container) {
+      const rules = [
+        { num: '01', title: 'Respect Every Voice', desc: 'Debate ideas and opinions in Vote Opinions, Forums, and Watch comments without personal attacks or harassment.' },
+        { num: '02', title: 'Keep Polls & Posts Authentic', desc: 'When hosting a vote or sharing a video, write clear, honest prompts and avoid spam, clickbait, or misleading links.' },
+        { num: '03', title: 'Share Spoilers & Riddle Answers Thoughtfully', desc: 'Give fellow solvers room to think—don’t spoil riddles in poll questions or comment threads.' },
+        { num: '04', title: 'Curious & Constructive Etiquette', desc: 'Cite facts when discussing topics from Learn, welcome newcomers in Clubs, and keep the community helpful.' },
+        { num: '05', title: 'Safe & Family-Friendly Space', desc: 'Keep videos, poll topics, and chat appropriate for all members across world.net.' }
+      ];
+
+      container.innerHTML = `
+        <div class="bg-[#262421] border border-[#383532] rounded-xl p-6 shadow-xl max-w-4xl">
+          <div class="mb-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#81b64c]">Community Code</span>
+            <h3 class="text-2xl font-black text-white mt-1">world.net Etiquette &amp; Rules</h3>
+            <p class="text-sm text-[#a6a4a1] mt-1">Simple guidelines that keep playing, learning, voting, and socializing welcoming for everyone.</p>
+          </div>
+          <div class="flex flex-col gap-3">
+            ${rules.map(r => `
+              <div class="bg-[#211f1c] border border-[#34322e] rounded-xl p-4 flex items-start gap-4">
+                <div class="w-9 h-9 rounded-lg bg-[#81b64c]/15 text-[#81b64c] font-black text-sm flex items-center justify-center flex-shrink-0">
+                  ${r.num}
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-white text-sm sm:text-base">${r.title}</h4>
+                  <p class="text-xs sm:text-sm text-[#c3c2c1] mt-0.5 leading-relaxed">${r.desc}</p>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderExplorerTab(container) {
+      const cards = [
+        {
+          pillar: 'PLAY',
+          color: '#81b64c',
+          icon: '⚡',
+          title: 'Tic-Tac-Toe & Daily Warmups',
+          desc: 'Jump into a quick match against the world.net Bot or crack riddles in Puzzles.',
+          cta: 'Go to Play',
+          onClick: () => navigate('play')
+        },
+        {
+          pillar: 'LEARN',
+          color: '#38bdf8',
+          icon: '🎓',
+          title: 'Wikipedia Deep-Dives',
+          desc: 'Search Space Exploration, Quantum Computing, or Ancient Rome and turn reading into Train drills.',
+          cta: 'Open Learn',
+          onClick: () => { navigate('learn'); fetchWikiTopic('Space exploration'); }
+        },
+        {
+          pillar: 'WATCH',
+          color: '#c084fc',
+          icon: '🔭',
+          title: 'Science & Idea Clips',
+          desc: 'Watch short videos, like and comment on posts, or share your own video link.',
+          cta: 'Open Watch',
+          onClick: () => navigate('watch')
+        },
+        {
+          pillar: 'SOCIALIZE',
+          color: '#f58220',
+          icon: '🗳️',
+          title: 'Clubs, Forums & Opinion Votes',
+          desc: 'Vote on community opinions, host your own poll, or chat in Clubs and Forums.',
+          cta: 'Vote Opinions',
+          onClick: () => openOtherSection('vote-chess')
+        }
+      ];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${cards.map(c => `
+            <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 shadow-xl flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded" style="background:${c.color}22;color:${c.color};">${c.pillar}</span>
+                  <span class="text-2xl">${c.icon}</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-white">${c.title}</h3>
+                <p class="text-xs sm:text-sm text-[#a6a4a1] mt-1.5 leading-relaxed">${c.desc}</p>
+              </div>
+              <button onclick="(${c.onClick.toString()})()" class="btn-dark w-full py-2.5 rounded-lg text-xs hover:text-white">
+                ${c.cta} →
+              </button>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderVoteOpinionsTab(container) {
+      const polls = store.opinionPolls || DEFAULT_OPINION_POLLS;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
+          <!-- Active Opinion Votes -->
+          <div class="flex flex-col gap-4">
+            ${polls.map(poll => {
+              const totalVotes = poll.options.reduce((sum, o) => sum + o.votes, 0) || 1;
+              const pickedOptionId = store.userVotes[poll.id];
+
+              return `
+                <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 shadow-xl">
+                  <div class="flex items-center justify-between text-xs text-[#9b9895] mb-1.5">
+                    <span class="font-bold text-[#81b64c]">Hosted by ${poll.author}</span>
+                    <span>${totalVotes} total votes</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-white mb-4">${poll.question}</h3>
+                  <div class="flex flex-col gap-2.5">
+                    ${poll.options.map(opt => {
+                      const pct = Math.round((opt.votes / totalVotes) * 100);
+                      const isSelected = pickedOptionId === opt.id;
+                      return `
+                        <button onclick="castOpinionVote('${poll.id}', '${opt.id}')"
+                          class="relative overflow-hidden w-full text-left rounded-lg border p-3 transition ${
+                            isSelected
+                              ? 'border-[#81b64c] bg-[#2c3326]'
+                              : 'border-[#3a3734] bg-[#211f1c] hover:bg-[#2c2a27]'
+                          }">
+                          <div class="absolute inset-y-0 left-0 bg-[#81b64c]/15 transition-all duration-300" style="width:${pct}%"></div>
+                          <div class="relative flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                            <span class="text-white">${isSelected ? '✓ ' : ''}${opt.label}</span>
+                            <span class="text-[#9dd467] flex-shrink-0">${pct}% (${opt.votes})</span>
+                          </div>
+                        </button>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+
+          <!-- Host a Vote Form -->
+          <div class="bg-[#262421] border border-[#383532] rounded-xl p-5 shadow-xl h-fit">
+            <h3 class="text-base font-black text-white mb-1">Host an Opinion Vote</h3>
+            <p class="text-xs text-[#9b9895] mb-4">Ask people on world.net what they think.</p>
+            <form onsubmit="hostOpinionPoll(event)" class="flex flex-col gap-3">
+              <div>
+                <label class="text-[11px] font-bold uppercase text-[#bababa] block mb-1">Your Question</label>
+                <input id="poll-question-input" type="text" required placeholder="e.g., Is pineapple valid on pizza?"
+                  class="w-full bg-[#1e1c19] border border-[#45423e] focus:border-[#81b64c] focus:outline-none rounded-lg px-3 py-2 text-xs sm:text-sm text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase text-[#bababa] block mb-1">Option 1</label>
+                <input id="poll-opt1-input" type="text" required placeholder="Yes, love it"
+                  class="w-full bg-[#1e1c19] border border-[#45423e] focus:border-[#81b64c] focus:outline-none rounded-lg px-3 py-2 text-xs sm:text-sm text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase text-[#bababa] block mb-1">Option 2</label>
+                <input id="poll-opt2-input" type="text" required placeholder="No way"
+                  class="w-full bg-[#1e1c19] border border-[#45423e] focus:border-[#81b64c] focus:outline-none rounded-lg px-3 py-2 text-xs sm:text-sm text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase text-[#bababa] block mb-1">Option 3 (Optional)</label>
+                <input id="poll-opt3-input" type="text" placeholder="Only occasionally"
+                  class="w-full bg-[#1e1c19] border border-[#45423e] focus:border-[#81b64c] focus:outline-none rounded-lg px-3 py-2 text-xs sm:text-sm text-white" />
+              </div>
+              <button type="submit" class="btn-green w-full py-2.5 rounded-lg text-xs mt-1">
+                Publish Opinion Vote
+              </button>
+            </form>
+          </div>
+        </div>`;
+    }
+
+    function castOpinionVote(pollId, optionId) {
+      const poll = store.opinionPolls.find(p => p.id === pollId);
+      if (!poll) return;
+
+      const prevOptId = store.userVotes[pollId];
+      if (prevOptId === optionId) {
+        showToast('You already voted for this option!');
+        return;
+      }
+
+      if (prevOptId) {
+        const prevOpt = poll.options.find(o => o.id === prevOptId);
+        if (prevOpt && prevOpt.votes > 0) prevOpt.votes -= 1;
+      }
+
+      const nextOpt = poll.options.find(o => o.id === optionId);
+      if (nextOpt) {
+        nextOpt.votes += 1;
+        store.userVotes[pollId] = optionId;
+        if (!prevOptId) store.xp += 5;
+        saveStore();
+        renderVoteOpinionsTab(document.getElementById('other-content'));
+        showToast('Opinion vote recorded!');
+      }
+    }
+
+    function hostOpinionPoll(e) {
+      e.preventDefault();
+      const q = document.getElementById('poll-question-input').value.trim();
+      const o1 = document.getElementById('poll-opt1-input').value.trim();
+      const o2 = document.getElementById('poll-opt2-input').value.trim();
+      const o3 = document.getElementById('poll-opt3-input').value.trim();
+      if (!q || !o1 || !o2) return;
+
+      const options = [
+        { id: 'opt_1', label: o1, votes: 1 },
+        { id: 'opt_2', label: o2, votes: 0 }
+      ];
+      if (o3) options.push({ id: 'opt_3', label: o3, votes: 0 });
+
+      const newPoll = {
+        id: 'poll_' + Date.now(),
+        question: q,
+        author: '@you',
+        options
+      };
+
+      store.opinionPolls.unshift(newPoll);
+      store.userVotes[newPoll.id] = 'opt_1';
+      store.xp += 10;
+      saveStore();
+      e.target.reset();
+      renderVoteOpinionsTab(document.getElementById('other-content'));
+      showToast('Your opinion vote is now live! +10 XP');
+    }
+  </script>
+</body>
+</html>
