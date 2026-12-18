@@ -458,101 +458,282 @@
             <span>20</span>
             <span>26</span>
           </div>
-      <!-- Upgrade -->
+        </div>
+        <span>Year in world.net</span>
+      </button>
+
       <button onclick="openUpgradeModal()" class="sidebar-item text-[#38bdf8] hover:text-[#7dd3fc]">
         <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
-          <path d="M6 4h12l4 5-10 11L2 9l4-5z" fill="#38bdf8"/>
-          <path d="M12 4l6 5-6 11-6-11 6-5z" fill="#7dd3fc" opacity="0.65"/>
+          <path d="M6 4h12l4 5-10 12L2 9l4-5z" fill="#38bdf8"/>
+          <path d="M6 4l6 5 6-5M2 9h20M12 9v12" stroke="#bae6fd" stroke-width="1.2" fill="none"/>
         </svg>
         <span>Upgrade</span>
       </button>
     </div>
   </aside>
 
-  <!-- ==================== DESKTOP HOVER FLYOUT SUB-MENU ==================== -->
-  <div id="sidebar-flyout" onmouseenter="keepFlyoutOpen()" onmouseleave="scheduleHideFlyout()"></div>
-
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="flex-1 min-h-screen overflow-y-auto px-4 py-5 sm:px-6 lg:px-10 pb-24 md:pb-10">
-    <div class="max-w-[1140px] mx-auto w-full">
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8">
+    <div class="max-w-5xl mx-auto w-full">
 
-      <!-- Mobile Top Bar -->
-      <div class="flex md:hidden items-center justify-between mb-4 pb-3 border-b border-[#3c3936]">
-        <button onclick="navigate('play')" class="flex items-center gap-2">
-          <svg viewBox="0 0 36 36" class="w-7 h-7">
-            <circle cx="18" cy="18" r="15" fill="#81b64c" stroke="#45753c" stroke-width="2"/>
-            <ellipse cx="18" cy="18" rx="6.5" ry="14" fill="none" stroke="#e9f5dc" stroke-width="1.6"/>
-            <line x1="3.5" y1="18" x2="32.5" y2="18" stroke="#e9f5dc" stroke-width="1.6"/>
-          </svg>
-          <span class="font-black text-xl tracking-tight text-white">world<span class="text-[#81b64c]">.net</span></span>
-        </button>
-        <div class="flex items-center gap-2">
-          <button onclick="navigate('year')" class="text-xs font-bold bg-[#183e34] text-[#b4e08a] px-2.5 py-1.5 rounded border border-[#45753c]">2026 Stats</button>
-          <button onclick="openUpgradeModal()" class="text-xs font-bold bg-[#0c4a6e] text-[#7dd3fc] px-2.5 py-1.5 rounded">Upgrade</button>
-        </div>
-      </div>
-
-      <!-- ==================== VIEW: PLAY (HOME HUB) ==================== -->
+      <!-- ==================== VIEW: PLAY / HOME ==================== -->
       <section id="view-play" class="view-panel">
         <div class="flex flex-col lg:flex-row gap-6">
-          <!-- Left Hero Column -->
-          <div class="flex-1 flex flex-col gap-5">
-            <div class="bg-[#262421] rounded-xl p-6 sm:p-8 border border-[#383532] shadow-xl relative overflow-hidden">
-              <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#81b64c]/10 blur-2xl pointer-events-none"></div>
+          <!-- Left Column: Hero & Pillar Cards -->
+          <div class="flex-1 min-w-0 flex flex-col gap-5">
+            <div class="rounded-2xl border border-[#383532] p-6 sm:p-8 shadow-xl relative overflow-hidden"
+              style="background: linear-gradient(135deg, #262421 0%, #1d2719 100%);">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#81b64c]/15 text-[#9dd467] text-xs font-bold uppercase tracking-wider mb-3">
-                <span class="w-2 h-2 rounded-full bg-[#81b64c] animate-pulse"></span> Welcome to world.net
+                <span>🌐</span> Welcome to world.net
               </div>
-              <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-                Play, Solve, Learn &amp; Watch — <span class="text-[#81b64c]">All in One Hub.</span>
+              <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+                Play, Solve, Learn, <span class="text-[#81b64c]">Train &amp; Watch</span>
               </h1>
-              <p class="text-[#bababa] mt-2.5 text-sm sm:text-base max-w-xl">
-                Inspired by the clean Chess.com layout, reimagined for your mind. Crack riddles, explore live Wikipedia articles, train with personalized quizzes generated from what you read, and watch videos.
+              <p class="text-sm text-[#c3c2c1] mt-2 max-w-xl">
+                Crack riddles in <strong>Puzzles</strong>, explore Wikipedia in <strong>Learn</strong>, drill what you read in <strong>Train</strong>, and scroll clips in <strong>Watch</strong>.
               </p>
-
-              <div class="flex flex-wrap gap-3 mt-6">
-                <button onclick="navigate('puzzles')" class="btn-green px-6 py-3 rounded-lg text-base">
-                  Solve a Riddle
-                </button>
-                <button onclick="navigate('learn')" class="btn-dark px-5 py-3 rounded-lg text-base">
-                  Explore Wikipedia
-                </button>
+              <div class="flex flex-wrap gap-3 mt-5">
+                <button onclick="navigate('puzzles')" class="btn-green px-6 py-3 rounded-lg text-sm">Solve Riddles</button>
+                <button onclick="navigate('learn')" class="btn-dark px-5 py-3 rounded-lg text-sm">Explore Learn</button>
               </div>
             </div>
 
-            <!-- Quick-Launch Modules Grid -->
+            <!-- 4 Pillar Quick Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button onclick="navigate('puzzles')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#f58220]/60 rounded-xl p-5 text-left transition group shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-11 h-11 rounded-lg bg-[#f58220]/15 flex items-center justify-center text-2xl">🧩</div>
-                  <span id="home-riddle-badge" class="text-xs font-bold text-[#f58220] bg-[#f58220]/10 px-2.5 py-1 rounded-full">0 Solved</span>
+              <button onclick="navigate('puzzles')" class="bg-[#262421] hover:bg-[#2d2b27] border border-[#383532] rounded-xl p-5 text-left transition group shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">🧩</span>
+                  <span id="home-riddle-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#f58220]/15 text-[#f58220]">0 Solved</span>
                 </div>
-                <h3 class="font-extrabold text-lg text-white group-hover:text-[#f58220] transition">Puzzles &amp; Riddles</h3>
-                <p class="text-xs text-[#9b9895] mt-1">18 logic puzzles, wordplay, math &amp; lateral-thinking brain teasers with hints and streaks.</p>
+                <h3 class="font-extrabold text-lg text-white group-hover:text-[#f58220] transition">Puzzles</h3>
+                <p class="text-xs text-[#9b9895] mt-1">18 curated riddles &amp; brain teasers across Logic, Wordplay, Math &amp; Lateral Thinking.</p>
               </button>
 
-              <button onclick="navigate('learn')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#38bdf8]/60 rounded-xl p-5 text-left transition group shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-11 h-11 rounded-lg bg-[#38bdf8]/15 flex items-center justify-center text-2xl">🎓</div>
-                  <span id="home-learn-badge" class="text-xs font-bold text-[#38bdf8] bg-[#38bdf8]/10 px-2.5 py-1 rounded-full">0 Topics</span>
+              <button onclick="navigate('learn')" class="bg-[#262421] hover:bg-[#2d2b27] border border-[#383532] rounded-xl p-5 text-left transition group shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">🎓</span>
+                  <span id="home-learn-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8]">0 Topics</span>
                 </div>
-                <h3 class="font-extrabold text-lg text-white group-hover:text-[#38bdf8] transition">Learn (Wikipedia)</h3>
-                <p class="text-xs text-[#9b9895] mt-1">Search any topic live via Wikipedia API. Every article you read automatically feeds your trainer.</p>
+                <h3 class="font-extrabold text-lg text-white group-hover:text-[#38bdf8] transition">Learn</h3>
+                <p class="text-xs text-[#9b9895] mt-1">Live Wikipedia explorer—search any topic and log it for personalized training.</p>
               </button>
 
-              <button onclick="navigate('train')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#a3e635]/60 rounded-xl p-5 text-left transition group shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-11 h-11 rounded-lg bg-[#81b64c]/15 flex items-center justify-center text-2xl">🏋️</div>
-                  <span id="home-train-badge" class="text-xs font-bold text-[#81b64c] bg-[#81b64c]/10 px-2.5 py-1 rounded-full">Personalized</span>
+              <button onclick="navigate('train')" class="bg-[#262421] hover:bg-[#2d2b27] border border-[#383532] rounded-xl p-5 text-left transition group shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">🏋️</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#81b64c]/15 text-[#9dd467]">Personalized</span>
                 </div>
-                <h3 class="font-extrabold text-lg text-white group-hover:text-[#81b64c] transition">Train Your Mind</h3>
-                <p class="text-xs text-[#9b9895] mt-1">Dynamic fill-in-the-blank &amp; recall quizzes built directly from your Learn history.</p>
+                <h3 class="font-extrabold text-lg text-white group-hover:text-[#81b64c] transition">Train</h3>
+                <p class="text-xs text-[#9b9895] mt-1">Fill-in-the-blank recall drills auto-generated from your Learn history.</p>
               </button>
 
-              <button onclick="navigate('watch')" class="bg-[#262421] hover:bg-[#2c2926] border border-[#383532] hover:border-[#c084fc]/60 rounded-xl p-5 text-left transition group shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-11 h-11 rounded-lg bg-[#a855f7]/15 flex items-center justify-center text-2xl">🔭</div>
-                  <span id="home-watch-badge" class="text-xs font-bold text-[#c084fc] bg-[#a855f7]/10 px-2.5 py-1 rounded-full">Video Feed</span>
+              <button onclick="navigate('watch')" class="bg-[#262421] hover:bg-[#2d2b27] border border-[#383532] rounded-xl p-5 text-left transition group shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">🔭</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#c084fc]/15 text-[#c084fc]">Social Feed</span>
                 </div>
+                <h3 class="font-extrabold text-lg text-white group-hover:text-[#c084fc] transition">Watch</h3>
+                <p class="text-xs text-[#9b9895] mt-1">Short clips, comments, likes, and community video posts.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Tic-Tac-Toe Warmup -->
+          <div class="w-full lg:w-[320px] flex-shrink-0 flex flex-col gap-4">
+            <div class="bg-[#262421] rounded-xl p-5 border border-[#383532] shadow-xl">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-extrabold text-base text-white">Quick Warmup</h3>
+                <button onclick="resetTTT()" class="text-xs font-bold text-[#81b64c] hover:underline">Reset</button>
+              </div>
+              <div id="ttt-status" class="text-xs font-semibold text-[#c3c2c1] mb-3">Your turn (X) vs world.net Bot (O)</div>
+              <div id="ttt-board" class="grid grid-cols-3 gap-2"></div>
+            </div>
+
+            <div class="bg-[#262421] rounded-xl p-5 border border-[#383532] shadow-xl grid grid-cols-2 gap-3 text-center">
+              <div class="bg-[#211f1c] rounded-lg p-3 border border-[#322f2c]">
+                <div id="stat-xp-home" class="text-xl font-black text-[#81b64c]">0</div>
+                <div class="text-[11px] font-semibold text-[#9b9895]">Total XP</div>
+              </div>
+              <div class="bg-[#211f1c] rounded-lg p-3 border border-[#322f2c]">
+                <div id="stat-streak-home" class="text-xl font-black text-[#f58220]">0 🔥</div>
+                <div class="text-[11px] font-semibold text-[#9b9895]">Riddle Streak</div>
+              </div>
+              <div class="bg-[#211f1c] rounded-lg p-3 border border-[#322f2c]">
+                <div id="stat-topics-home" class="text-xl font-black text-[#38bdf8]">0</div>
+                <div class="text-[11px] font-semibold text-[#9b9895]">Topics Learned</div>
+              </div>
+              <div class="bg-[#211f1c] rounded-lg p-3 border border-[#322f2c]">
+                <div id="stat-quizzes-home" class="text-xl font-black text-[#c084fc]">0</div>
+                <div class="text-[11px] font-semibold text-[#9b9895]">Drills Done</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PUZZLES (RIDDLES & BRAIN TEASERS) ==================== -->
+      <section id="view-puzzles" class="view-panel hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+              <span>🧩</span> Puzzles — Riddles &amp; Brain Teasers
+            </h1>
+            <p class="text-sm text-[#a6a4a1]">Solve logic, wordplay, math, and lateral thinking teasers to earn XP and build your streak.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span id="riddle-streak" class="px-3 py-1.5 rounded-full bg-[#f58220]/15 text-[#f58220]">0 🔥</span>
+            <span id="riddle-xp" class="px-3 py-1.5 rounded-full bg-[#81b64c]/15 text-[#9dd467]">0 XP</span>
+            <span id="riddle-solved-count" class="px-3 py-1.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8]">0/18</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button onclick="filterRiddles('All')" data-cat="All" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#81b64c] text-white">All</button>
+          <button onclick="filterRiddles('Logic')" data-cat="Logic" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">Logic</button>
+          <button onclick="filterRiddles('Wordplay')" data-cat="Wordplay" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">Wordplay</button>
+          <button onclick="filterRiddles('Math')" data-cat="Math" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">Math</button>
+          <button onclick="filterRiddles('Lateral Thinking')" data-cat="Lateral Thinking" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:text-white">Lateral Thinking</button>
+        </div>
+
+        <!-- Active Riddle Card -->
+        <div class="bg-[#262421] rounded-xl border border-[#383532] p-6 sm:p-8 shadow-xl max-w-3xl">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span id="riddle-cat-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-[#38bdf8]/15 text-[#38bdf8]">Wordplay</span>
+              <span id="riddle-diff-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-[#81b64c]/20 text-[#9dd467]">Easy</span>
+            </div>
+            <span id="riddle-status-badge" class="text-xs font-bold text-[#9b9895]">Unsolved</span>
+          </div>
+
+          <h2 id="riddle-question" class="text-xl sm:text-2xl font-extrabold text-white leading-snug mb-6">
+            What has keys that open no locks?
+          </h2>
+
+          <div id="riddle-hint-box" class="hidden rounded-lg p-3.5 mb-5 text-xs sm:text-sm bg-[#eab308]/10 border border-[#eab308]/35 text-[#fde047]">
+            <strong class="mr-1">💡 Hint:</strong> <span id="riddle-hint-text"></span>
+          </div>
+
+          <div id="riddle-feedback" class="hidden rounded-lg p-4 mb-5 text-sm font-semibold"></div>
+
+          <form onsubmit="submitRiddleAnswer(event)" class="flex flex-col sm:flex-row gap-2.5 mb-5">
+            <input id="riddle-input" type="text" placeholder="Type your answer..."
+              class="flex-1 bg-[#1e1c19] border border-[#3c3936] focus:border-[#81b64c] focus:outline-none rounded-lg px-4 py-3 text-sm text-white" />
+            <button type="submit" class="btn-green px-6 py-3 rounded-lg text-sm">Check Answer</button>
+          </form>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#34322e]">
+            <div class="flex gap-2">
+              <button type="button" onclick="showRiddleHint()" class="btn-dark px-3.5 py-2 rounded-lg text-xs">💡 Get Hint</button>
+              <button type="button" onclick="revealRiddleAnswer()" class="btn-dark px-3.5 py-2 rounded-lg text-xs">👀 Reveal</button>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="prevRiddle()" class="btn-dark px-3.5 py-2 rounded-lg text-xs">← Prev</button>
+              <button type="button" onclick="nextRiddle()" class="btn-green px-4 py-2 rounded-lg text-xs">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: TRAIN (PERSONALIZED RECALL) ==================== -->
+      <section id="view-train" class="view-panel hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+              <span>🏋️</span> Train — Personalized Recall
+            </h1>
+            <p class="text-sm text-[#a6a4a1]">Drills auto-generated directly from the topics you read in <strong>Learn</strong>.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-[#262421] border border-[#383532] px-4 py-2 rounded-xl">
+            <div class="text-xs font-bold text-[#c3c2c1]">
+              <span id="train-correct-stat" class="text-[#81b64c]">0</span> / <span id="train-total-stat">0</span> Correct
+            </div>
+            <div class="w-24 h-2 bg-[#1c1a17] rounded-full overflow-hidden">
+              <div id="train-mastery-bar" class="h-full bg-[#81b64c] transition-all" style="width:0%"></div>
+            </div>
+            <span id="train-mastery-pct" class="text-xs font-black text-[#81b64c]">0%</span>
+          </div>
+        </div>
+
+        <div id="train-workspace"></div>
+      </section>
+
+      <!-- ==================== VIEW: WATCH (SOCIAL VIDEO FEED) ==================== -->
+      <section id="view-watch" class="view-panel hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+              <span>🔭</span> Watch — Social Video Feed
+            </h1>
+            <p class="text-sm text-[#a6a4a1]">Discover clips, like &amp; comment, or share your own YouTube video.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="setWatchLayout('grid')" class="btn-dark px-3.5 py-2 rounded-lg text-xs">Grid</button>
+            <button onclick="setWatchLayout('feed')" class="btn-dark px-3.5 py-2 rounded-lg text-xs">Feed</button>
+            <button onclick="openPostVideoModal()" class="btn-green px-4 py-2 rounded-lg text-xs">+ Post Video</button>
+          </div>
+        </div>
+
+        <div id="watch-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- ==================== VIEW: LEARN (WIKIPEDIA & EDUCATION LESSONS) ==================== -->
+      <section id="view-learn" class="view-panel hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+              <span>🎓</span> Learn — Education &amp; Wikipedia
+            </h1>
+            <p class="text-sm text-[#a6a4a1]">Search any topic to read live Wikipedia lessons. Everything you learn feeds your personalized <strong>Train</strong> drills.</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] w-fit">
+            Live Wikipedia API
+          </span>
+        </div>
+
+        <!-- Search Bar -->
+        <form onsubmit="handleWikiSearch(event)" class="flex flex-col sm:flex-row gap-2.5 mb-4">
+          <input id="wiki-search-input" type="text" placeholder="Search any topic (e.g., Quantum computing, Black hole, Ancient Rome)..."
+            class="flex-1 bg-[#211f1c] border border-[#3c3936] focus:border-[#38bdf8] focus:outline-none rounded-lg px-4 py-3 text-sm text-white" />
+          <button type="submit" class="btn-green px-6 py-3 rounded-lg text-sm whitespace-nowrap">
+            Search Lesson
+          </button>
+        </form>
+
+        <!-- Suggested Education Lesson Pills -->
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <span class="text-xs font-bold text-[#9b9895] uppercase tracking-wider mr-1">Featured Lessons:</span>
+          <button onclick="fetchWikiTopic('Quantum computing')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:border-[#38bdf8] hover:text-white transition">⚛️ Quantum Computing</button>
+          <button onclick="fetchWikiTopic('Black hole')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:border-[#38bdf8] hover:text-white transition">🌌 Black Holes</button>
+          <button onclick="fetchWikiTopic('Ancient Rome')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:border-[#38bdf8] hover:text-white transition">🏛️ Ancient Rome</button>
+          <button onclick="fetchWikiTopic('Artificial intelligence')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:border-[#38bdf8] hover:text-white transition">🤖 Artificial Intelligence</button>
+          <button onclick="fetchWikiTopic('Space exploration')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#262421] text-[#c3c2c1] border border-[#3c3936] hover:border-[#38bdf8] hover:text-white transition">🚀 Space Exploration</button>
+        </div>
+
+        <!-- Main Reader + History Sidebar -->
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6">
+          <div id="wiki-main-area">
+            <div class="bg-[#262421] rounded-xl border border-[#383532] p-8 text-center shadow-xl">
+              <div class="text-5xl mb-3">📚</div>
+              <h2 class="text-xl font-black text-white">Pick a Lesson or Search Anything</h2>
+              <p class="text-sm text-[#a6a4a1] mt-2 max-w-md mx-auto">
+                Click one of the featured education lessons above or type any subject into the search bar to load a live Wikipedia article.
+              </p>
+            </div>
+          </div>
+
+          <aside class="bg-[#262421] rounded-xl border border-[#383532] p-4 h-fit shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#bababa]">Learned Topics</h3>
+              <span id="learn-count-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8]">0</span>
+            </div>
+            <div id="learn-history-list" class="flex flex-col gap-2 max-h-[380px] overflow-y-auto">
+              <div class="text-xs text-[#8b8987] italic py-4 text-center">No topics logged yet. Search something above!</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <!-- ==================== VIEW: COMMUNITY ==================== -->
       <section id="view-community" class="view-panel hidden">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
